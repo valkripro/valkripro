@@ -232,7 +232,8 @@ html,body{overflow-x:hidden;max-width:100%}
  .hero p{margin:14px auto 22px;text-shadow:0 1px 14px #000}
  .hero .row{justify-content:center}
  .hero::after{background:linear-gradient(180deg,#0a0a0a66 0%,#0a0a0a00 22%,#0a0a0a00 38%,#0a0a0aa8 58%,#0a0a0af2 100%)}
- .hero .sticker{font-size:11px;padding:4px 10px;box-shadow:3px 3px 0 #000;top:-110px;right:0}
+ .hero .sticker{font-size:11px;padding:4px 10px;box-shadow:3px 3px 0 #000}
+ .hero > .sticker{position:absolute;z-index:3;top:126px;left:50%;right:auto;bottom:auto;transform:translateX(-50%) rotate(-3deg);white-space:nowrap}
  .contact #links{flex-wrap:nowrap;gap:6px}
  .contact #links .btn{min-height:42px;padding:0 11px;font-size:13px;border-width:2px}
 }
@@ -540,6 +541,11 @@ document.getElementById("links").innerHTML=CONTACTS.filter(c=>!c.tg).map(c=>`<a 
  b.onclick=()=>set(!root.classList.contains("menu-on"));
  m.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>set(false)));
  addEventListener("keydown",e=>{if(e.key==="Escape")set(false)})}
+
+// phone: sticker sits at the very top of the hero, out of the way of the headline
+{const st=document.querySelector(".hero-in .sticker"),hero=document.querySelector(".hero"),hin=document.querySelector(".hero-in"),mq=matchMedia("(max-width:600px)");
+ const place=()=>{if(mq.matches){if(st.parentElement!==hero)hero.appendChild(st)}else if(st.parentElement!==hin)hin.prepend(st)};
+ place();mq.addEventListener("change",place)}
 
 // tiles play only when on screen: keeps the page light
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;v._in=e.isIntersecting;
