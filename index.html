@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Valkri Production</title>
 <meta name="description" content="Valkri Production — videographer and video production in Da Nang, Vietnam. Commercial video, Reels and brand films for hotels, restaurants and brands in Vietnam, Thailand, Bali, China, UAE (Dubai), Saudi Arabia and Turkey.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -222,6 +222,20 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
 @media(max-width:900px){nav ul{display:none}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}}
 @media(max-width:600px){.hero{padding:0 30px 64px 58px}.hero .row{flex-wrap:nowrap;gap:8px}.hero .btn{padding:0 14px;font-size:14px;gap:8px}nav .btn{display:none}.soc{gap:0}.grid,.svc{grid-template-columns:1fr}.hero .sticker{top:-140px;bottom:auto;font-size:13px}.rec{left:44px}.tc{right:44px}.phone{flex-basis:68vw}.btn{min-height:48px;padding:0 18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .ch{opacity:1;transform:none}.ticker .track{flex-wrap:wrap;width:auto}}
+
+/* phone fixes: no sideways drag, centred hero, readable text over video, smaller sticker, apps in one row */
+html,body{overflow-x:hidden;max-width:100%}
+@media(max-width:600px){
+ .hero{padding:0 22px 60px;justify-content:center}
+ .hero-in{width:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
+ .hero h1{margin-left:0}
+ .hero p{margin:14px auto 22px;text-shadow:0 1px 14px #000}
+ .hero .row{justify-content:center}
+ .hero::after{background:linear-gradient(180deg,#0a0a0a66 0%,#0a0a0a00 22%,#0a0a0a00 38%,#0a0a0aa8 58%,#0a0a0af2 100%)}
+ .hero .sticker{font-size:11px;padding:4px 10px;box-shadow:3px 3px 0 #000;top:-110px;right:0}
+ .contact #links{flex-wrap:nowrap;gap:6px}
+ .contact #links .btn{min-height:42px;padding:0 11px;font-size:13px;border-width:2px}
+}
 </style>
 </head>
 <body>
