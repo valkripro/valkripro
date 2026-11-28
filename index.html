@@ -7,7 +7,7 @@
 <meta name="description" content="Valkri Production — videographer and video production in Da Nang, Vietnam. Commercial video, Reels and brand films for hotels, restaurants and brands in Vietnam, Thailand, Bali, China, UAE (Dubai), Saudi Arabia and Turkey.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Permanent+Marker&family=Oswald:wght@600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: hip-hop cover confidence, but clean enough for a five-star hotel.
    IDEA: the page behaves like a camera viewfinder — REC dot, frame corners, running timecode.
@@ -19,11 +19,11 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;letter-spacing:.5px;margin:0;text-transform:uppercase}
+h1,h2,h3,.big{font-family:Anton,Oswald,Impact,sans-serif;font-weight:400;line-height:1.02;letter-spacing:.5px;margin:0;text-transform:uppercase}
 h2{font-size:clamp(40px,7vw,88px)}
 .band{padding:clamp(50px,7vw,100px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-.sticker{font-family:'Permanent Marker',cursive;display:inline-block;background:var(--lime);color:#0a0a0a;padding:6px 14px;transform:rotate(-4deg);font-size:15px;box-shadow:4px 4px 0 #000}
+.sticker{font-family:'Permanent Marker',Caveat,cursive;display:inline-block;background:var(--lime);color:#0a0a0a;padding:6px 14px;transform:rotate(-4deg);font-size:15px;box-shadow:4px 4px 0 #000}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font:700 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s,background .15s,color .15s}
 .btn:hover{transform:translateY(-2px) rotate(-1deg)}
 .btn:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
@@ -47,14 +47,14 @@ h2{font-size:clamp(40px,7vw,88px)}
 .menu-on .mnav{opacity:1;visibility:visible;transition:opacity .3s}
 .mnav ul{list-style:none;margin:0;padding:0}
 .mnav li{overflow:hidden}
-.mnav li a{display:block;font-family:Anton,sans-serif;font-size:clamp(52px,15vw,84px);line-height:1.05;text-transform:uppercase;text-decoration:none;color:var(--ink);transform:translateY(105%) rotate(4deg);transition:transform .5s cubic-bezier(.2,1.2,.3,1) calc(var(--i)*.07s),color .15s}
+.mnav li a{display:block;font-family:Anton,Oswald,sans-serif;font-size:clamp(52px,15vw,84px);line-height:1.05;text-transform:uppercase;text-decoration:none;color:var(--ink);transform:translateY(105%) rotate(4deg);transition:transform .5s cubic-bezier(.2,1.2,.3,1) calc(var(--i)*.07s),color .15s}
 .menu-on .mnav li a{transform:none}
 .mnav li a:active,.mnav li a:hover{color:var(--lime)}
 .mnav .msoc{display:flex;gap:6px;margin-left:-8px;opacity:0;transform:translateY(12px);transition:opacity .4s .3s,transform .4s .3s}
 .mnav .msoc a{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;color:#8a8a84}
 .mnav .msoc a:active,.mnav .msoc a:hover{color:var(--lime)}
 .mnav .msoc svg{width:24px;height:24px;fill:currentColor}
-.mnav .mslogan{margin:0;font-family:Anton,sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);opacity:0;transition:opacity .4s .4s}
+.mnav .mslogan{margin:0;font-family:Anton,Oswald,sans-serif;font-size:22px;text-transform:uppercase;letter-spacing:.5px;color:var(--mute);opacity:0;transition:opacity .4s .4s}
 .mnav .mslogan b{font-weight:400;color:var(--lime)}
 .menu-on .mnav .msoc{opacity:1;transform:none}.menu-on .mnav .mslogan{opacity:1}
 .menu-on{overflow:hidden}
@@ -62,12 +62,14 @@ h2{font-size:clamp(40px,7vw,88px)}
 
 /* nav */
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:linear-gradient(#0a0a0acc,#0a0a0a00)}
-.logo{font-family:Anton,sans-serif;font-size:clamp(20px,2.2vw,26px);text-decoration:none;letter-spacing:1px;white-space:nowrap}
+.logo{font-family:Anton,Oswald,sans-serif;font-size:clamp(20px,2.2vw,26px);text-decoration:none;letter-spacing:1px;white-space:nowrap}
 .logo span{color:var(--lime)}
 nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:500}
 nav ul a{text-decoration:none;opacity:.8}nav ul a:hover{opacity:1;color:var(--lime)}
 nav .btn{min-height:44px;padding:0 18px}
 .navr{display:flex;align-items:center;gap:18px}
+.yr{font-style:normal}
+.lang{font:700 13px/1 Inter,sans-serif;letter-spacing:.06em;color:var(--mute);text-decoration:none;border:2px solid #2a2a2a;border-radius:99px;padding:8px 10px}.lang:hover{color:var(--ink);border-color:var(--ink)}
 .soc{display:flex;gap:4px}
 .soc a{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:#8a8a84;transition:color .15s,transform .15s}
 .soc a:hover{color:var(--lime);transform:translateY(-2px)}
@@ -88,6 +90,8 @@ nav .btn{min-height:44px;padding:0 18px}
 @keyframes blink{50%{opacity:0}}
 .hero-in{position:relative;z-index:3;width:100%}
 .hero h1{font-size:clamp(44px,7vw,104px);line-height:.92;margin-left:-.035em}
+.hero h1 .w{white-space:nowrap}
+html[lang=ru] .hero h1{font-size:clamp(34px,6vw,92px)}
 .hero h1 .ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(8deg);animation:fly .55s cubic-bezier(.2,1.4,.4,1) forwards}
 .hero h1 .ln2{color:var(--lime)}
 @keyframes fly{to{opacity:1;transform:none}}
@@ -118,14 +122,14 @@ nav .btn{min-height:44px;padding:0 18px}
 .js .about.on .big.rv{transform:none}
 .cnt{font-variant-numeric:tabular-nums}
 .stats b .cnt{display:inline;font-size:inherit;color:inherit;margin:0}
-.stats b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:1.05;text-transform:uppercase}
+.stats b{display:block;font-family:Anton,Oswald,sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:1.05;text-transform:uppercase}
 .stats span{display:block;font-size:14px;color:var(--mute);margin-top:4px}
 .about strong{color:var(--ink)}
 
 /* ticker */
 .ticker{border-block:2px solid var(--line);overflow:hidden;padding:26px 0;background:#0d0d0d}
 .ticker .track{display:flex;gap:64px;width:max-content;animation:tick 28s linear infinite}
-.ticker span{font-family:Anton,sans-serif;font-size:clamp(22px,2.6vw,32px);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px #8a8a84;white-space:nowrap}
+.ticker span{font-family:Anton,Oswald,sans-serif;font-size:clamp(22px,2.6vw,32px);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px #8a8a84;white-space:nowrap}
 .ticker span:nth-child(3n+1){-webkit-text-stroke-color:var(--lime)}
 @keyframes tick{to{transform:translateX(-50%)}}
 .ticker .track+.track{margin-top:18px}
@@ -206,7 +210,7 @@ body{overflow-x:clip}
 .contact .btn.tg:hover{background:var(--lime);color:#0a0a0a;transform:translate(-2px,-2px) rotate(-1deg)}
 .mail-l{display:block;font-weight:700;font-size:15px;margin:0 0 12px}
 .duo+.mail-l{margin-top:26px}
-.mail-a{font-family:Anton,sans-serif;font-size:clamp(22px,2.8vw,30px);text-decoration:none;overflow-wrap:anywhere;line-height:1.1;margin-bottom:14px}
+.mail-a{font-family:Anton,Oswald,sans-serif;font-size:clamp(22px,2.8vw,30px);text-decoration:none;overflow-wrap:anywhere;line-height:1.1;margin-bottom:14px}
 .mail-a:hover{text-decoration:underline}
 .mrow{display:flex;gap:10px}.mrow .btn{min-height:44px;padding:0 20px}
 @media(max-width:600px){.duo{grid-template-columns:1fr}}
@@ -242,26 +246,27 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <nav>
   <a class="logo" href="#top">VALKRI <span>PRODUCTION</span></a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#about">About</a></li></ul>
+  <ul><li><a href="#work" data-ru="Работы">Work</a></li><li><a href="#services" data-ru="Услуги">Services</a></li><li><a href="#about" data-ru="Обо мне">About</a></li></ul>
   <div class="navr">
     <div class="soc">
       <a id="s-tg" href="#" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.5 3.6 2.9 10.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.3.8 1.3 1 1.9.4l2.6-2.4 4.6 3.4c.7.5 1.6.1 1.8-.7L23 4.9c.2-1-.6-1.7-1.5-1.3Zm-3.3 4.1-8 7.2-.4 3.4-1.5-4.6 9.4-6.4c.4-.3.8.1.5.4Z"/></svg></a>
       <a id="s-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
       <a id="s-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
     </div>
-    <a class="btn lime" href="#contact">Let's talk</a>
+    <a class="lang" id="lang" href="?lang=ru">RU</a>
+    <a class="btn lime" href="#contact" data-ru="Обсудить">Let's talk</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
 </nav>
 <div class="mnav" id="mnav" aria-hidden="true">
   <ul>
-    <li style="--i:0"><a href="#work">Work</a></li>
-    <li style="--i:1"><a href="#services">Services</a></li>
-    <li style="--i:2"><a href="#about">About</a></li>
-    <li style="--i:3"><a href="#contact">Contact</a></li>
+    <li style="--i:0"><a href="#work" data-ru="Работы">Work</a></li>
+    <li style="--i:1"><a href="#services" data-ru="Услуги">Services</a></li>
+    <li style="--i:2"><a href="#about" data-ru="Обо мне">About</a></li>
+    <li style="--i:3"><a href="#contact" data-ru="Контакты">Contact</a></li>
   </ul>
   <div class="msoc" id="msoc"></div>
-  <p class="mslogan">Made to be <b>replayed</b></p>
+  <p class="mslogan" data-ru="Снято, чтобы <b>пересматривать</b>">Made to be <b>replayed</b></p>
 </div>
 
 <header class="hero" id="top">
@@ -269,12 +274,12 @@ html,body{overflow-x:hidden;max-width:100%}
   <div class="vf" aria-hidden="true"><i></i><i></i><i></i><i></i>
     <div class="rec"><b></b>REC</div><div class="tc" id="tc">00:00:00:00</div></div>
   <div class="hero-in">
-    <span class="sticker">Based in Da Nang &middot; working worldwide</span>
-    <h1 id="h1"><span class="ln1">Made to be</span><br><span class="ln2">replayed</span></h1>
-    <p>Fast and loud or slow and cinematic — what matters is that it stops the scroll. Video for hotels, restaurants and brands that people book from and come back to.</p>
+    <span class="sticker" data-ru="Дананг &middot; снимаю по всему миру">Based in Da Nang &middot; working worldwide</span>
+    <h1 id="h1"><span class="ln1" data-ru="Снято, чтобы">Made to be</span><br><span class="ln2" data-ru="пересматривать">replayed</span></h1>
+    <p data-ru="Быстро и громко или медленно и кинематографично — главное, чтобы останавливало скролл. Видео для отелей, ресторанов и брендов, после которого бронируют и возвращаются.">Fast and loud or slow and cinematic — what matters is that it stops the scroll. Video for hotels, restaurants and brands that people book from and come back to.</p>
     <div class="row">
-      <button class="btn red" data-reel="h"><span class="tri"></span>Horizontal reel</button>
-      <button class="btn" data-reel="v"><span class="tri"></span>Vertical reel</button>
+      <button class="btn red" data-reel="h"><span class="tri"></span><span data-ru="Шоурил 16:9">Horizontal reel</span></button>
+      <button class="btn" data-reel="v"><span class="tri"></span><span data-ru="Шоурил 9:16">Vertical reel</span></button>
     </div>
   </div>
 </header>
@@ -282,18 +287,18 @@ html,body{overflow-x:hidden;max-width:100%}
 <section class="band" id="about">
   <div class="wrap about">
     <div>
-      <div class="big rv"><span class="cnt" data-to="56">56</span>+<small>brands I've worked with</small></div>
+      <div class="big rv"><span class="cnt" data-to="56">56</span>+<small data-ru="брендов, с которыми я работал">brands I've worked with</small></div>
       <div class="stats">
-        <div class="rv" style="--d:.35s"><b><span class="cnt" data-to="6" data-since="2020">6</span> years</b><span>in commercial production</span></div>
-        <div class="rv" style="--d:.45s"><b><span class="cnt" data-to="19" data-since="2007">19</span> years</b><span>in editing, since 2007</span></div>
-        <div class="rv" style="--d:.55s"><b>3 in 1</b><span>director, DOP and editor</span></div>
-        <div class="rv" style="--d:.65s"><b><span class="cnt" data-to="20">20</span>K+</b><span>followers on my own blog</span></div>
+        <div class="rv" style="--d:.35s"><b><span class="cnt" data-to="6" data-since="2020">6</span> <i class="yr">years</i></b><span data-ru="в коммерческом продакшене">in commercial production</span></div>
+        <div class="rv" style="--d:.45s"><b><span class="cnt" data-to="19" data-since="2007">19</span> <i class="yr">years</i></b><span data-ru="в монтаже, с 2007 года">in editing, since 2007</span></div>
+        <div class="rv" style="--d:.55s"><b data-ru="3 в 1">3 in 1</b><span data-ru="режиссёр, оператор и монтажёр">director, DOP and editor</span></div>
+        <div class="rv" style="--d:.65s"><b><span class="cnt" data-to="20">20</span>K+</b><span data-ru="подписчиков в моём блоге">followers on my own blog</span></div>
       </div>
     </div>
     <div>
-      <p class="rv" style="--d:0.27s"><strong>I'm Val Kri — director, DOP and editor.</strong> I don't just shoot beautiful footage: I build a visual language that fits your brand, your audience and your business goal.</p>
-      <p class="rv" style="--d:0.39s">I run my own video blog, so I know what stops the scroll: I test it on my own audience first. Author of a lighting course and VAL KRI COLOR PACK, speaker at VidMK 2025 and 2026.</p>
-      <p class="rv geo" style="--d:0.51s"><b>Based in Da Nang, Vietnam.</b> Shooting in Vietnam, Thailand, Bali, China, South Korea, Japan, UAE, Saudi Arabia, Turkey, Georgia, Armenia, Serbia, Egypt and anywhere on request</p>
+      <p class="rv" style="--d:0.27s" data-ru="<strong>Я Вал Кри — режиссёр, оператор и монтажёр.</strong> Я не просто снимаю красивую картинку: я создаю визуальный язык под ваш бренд, вашу аудиторию и вашу бизнес-задачу."><strong>I'm Val Kri — director, DOP and editor.</strong> I don't just shoot beautiful footage: I build a visual language that fits your brand, your audience and your business goal.</p>
+      <p class="rv" style="--d:0.39s" data-ru="Я веду свой видеоблог, поэтому знаю, что останавливает скролл: сначала проверяю это на своей аудитории. Автор курса по свету и VAL KRI COLOR PACK, спикер VidMK 2025 и 2026.">I run my own video blog, so I know what stops the scroll: I test it on my own audience first. Author of a lighting course and VAL KRI COLOR PACK, speaker at VidMK 2025 and 2026.</p>
+      <p class="rv geo" style="--d:0.51s" data-ru="<b>Живу во Вьетнаме, в Дананге.</b> Снимаю во Вьетнаме, Таиланде, на Бали, в Китае, Южной Корее, Японии, ОАЭ, Саудовской Аравии, Турции, Грузии, Армении, Сербии, Египте, России и где угодно по запросу"><b>Based in Da Nang, Vietnam.</b> Shooting in Vietnam, Thailand, Bali, China, South Korea, Japan, UAE, Saudi Arabia, Turkey, Georgia, Armenia, Serbia, Egypt and anywhere on request</p>
     </div>
   </div>
 </section>
@@ -303,7 +308,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <section class="band" id="work">
   <div class="wrap">
     <div class="head">
-      <div><h2>Vertical</h2><p>Reels, TikTok, Shorts — made for the phone from the first frame</p></div>
+      <div><h2 data-ru="Вертикальные">Vertical</h2><p data-ru="Reels, TikTok, Shorts — снято под телефон с первого кадра">Reels, TikTok, Shorts — made for the phone from the first frame</p></div>
       <div class="arrows"><button id="prev" aria-label="Previous">&larr;</button><button id="next" aria-label="Next">&rarr;</button></div>
     </div>
     <div class="tabs" id="vtabs" role="tablist"></div>
@@ -313,7 +318,7 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><div><h2>Horizontal</h2><p>Brand films and event recaps for websites, ads and big screens</p></div></div>
+    <div class="head"><div><h2 data-ru="Горизонтальные">Horizontal</h2><p data-ru="Имиджевые фильмы и репортажи для сайтов, рекламы и больших экранов">Brand films and event recaps for websites, ads and big screens</p></div></div>
     <div class="tabs" id="tabs" role="tablist"></div>
     <div class="grid" id="grid"></div>
   </div>
@@ -321,7 +326,7 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <section class="band" id="services" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><div><h2>What I do</h2><p>Full cycle or any single stage — hire me for exactly what you need</p></div></div>
+    <div class="head"><div><h2 data-ru="Что я делаю">What I do</h2><p data-ru="Полный цикл или любой отдельный этап — берите ровно то, что нужно">Full cycle or any single stage — hire me for exactly what you need</p></div></div>
     <div class="svc" id="svc"></div>
     <p class="shoot" id="shoot"></p>
   </div>
@@ -329,21 +334,21 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <section class="band contact" id="contact">
   <div class="wrap">
-    <span class="sticker">Open for projects</span>
-    <h2>Let's make<br>something loud</h2>
-    <p>Tell me about your place or brand. I'll answer the same day with ideas and a price.</p>
+    <span class="sticker" data-ru="Открыт для проектов">Open for projects</span>
+    <h2 data-ru="Сделаем<br>громко">Let's make<br>something loud</h2>
+    <p data-ru="Расскажите о своём месте или бренде. Отвечу в тот же день — с идеями и ценой.">Tell me about your place or brand. I'll answer the same day with ideas and a price.</p>
     <div class="duo">
       <div class="card dark">
-        <span class="mail-l">Fastest reply</span>
-        <a class="btn tg" id="tg" href="#" target="_blank" rel="noopener">Message on Telegram</a>
+        <span class="mail-l" data-ru="Быстрее всего">Fastest reply</span>
+        <a class="btn tg" id="tg" href="#" target="_blank" rel="noopener" data-ru="Написать в Telegram">Message on Telegram</a>
       </div>
       <div class="card">
-        <span class="mail-l">Prefer email?</span>
+        <span class="mail-l" data-ru="Удобнее почта?">Prefer email?</span>
         <a class="mail-a" href="mailto:valkriprd@gmail.com">valkriprd@gmail.com</a>
-        <div class="mrow"><a class="btn" href="mailto:valkriprd@gmail.com">Write</a><button class="btn" id="copy" type="button">Copy</button></div>
+        <div class="mrow"><a class="btn" href="mailto:valkriprd@gmail.com" data-ru="Написать">Write</a><button class="btn" id="copy" type="button" data-ru="Скопировать">Copy</button></div>
       </div>
     </div>
-    <span class="mail-l">Or pick your app</span>
+    <span class="mail-l" data-ru="Или выберите мессенджер">Or pick your app</span>
     <div class="row" id="links"></div>
   </div>
 </section>
@@ -357,6 +362,13 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <script>
 {
+const RU=(()=>{let q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
+ if(q==="ru"||q==="en"){try{localStorage.setItem("lang",q)}catch(e){}return q==="ru"}
+ try{const s=localStorage.getItem("lang");if(s)return s==="ru"}catch(e){}
+ let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+ return /^(Europe\/(Moscow|Minsk|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/.test(tz)})();
+const L=(en,ru)=>RU&&ru?ru:en;
+const ruPlural=(n,a,b,c)=>{const m=n%100,d=n%10;return m>10&&m<20?c:d===1?a:d>1&&d<5?b:c};
 /* ======== EDIT HERE: your files and links ========
    src = path to a video file (e.g. "video/yandex.mp4"). Empty = placeholder. */
 const HERO_LOOP = {desktop:"video/loop-h.mp4", mobile:"video/loop-v.mp4"};   // short muted loops
@@ -371,7 +383,7 @@ const KS={wedding:"rZoJLuzwpFxCHrNaVdXWm3",kadril:"gSqbp6YcFM4iVk7qG7yyYa",hawai
 const ksu=id=>"https://kinescope.io/embed/"+id+"?autoplay=1";
 const VKS={"oshi-omakase":"rYSFGPhUugG7v5LFTaG1rj","oshi-tenset":"tHioZDcc9wMmRccKMT8tdY","oshi-formats":"ee94yg9EYo8YB521nULvqm","narimana":"cekrWPjzXbwrkuCn5emJLN","arman":"8kzKhGLXLhkDvhrdtwmT58","dibrova":"c9QySaa71AfrGiGrpzncqW","borjomi":"u3TjbMhgHf7EMKBLGNjs8x","cameraman":"b1ihbFDmNrjR4F1Pg5PXKe","gadgess":"7yLn8hcQejmSMSLMuuHUuu","hawaii-v":"s6nQmvKpmJPo1Ks7H9Jwd3","kuper":"qiTa2LQSxM2p1CpLy61Rf9","lenor":"66idvPeq5e9Pwr34m49kj6","mend-pizza":"3fJbVEXTywX7Ram8Zc7fS9","mend-bartender":"9dkyr8bL9414ho4UkcJSkF","mend-grisha":"i2VVYMqV8R3Hthuin9x5Zt","mend-jazz":"tkvqUEDXwC3eWiMAcjvUKg","oshi-aesth":"oq8gGTvJgrtP4GjCvA4MVR","oshi-uni":"kkJToUM9CtkstPBJ2AP7TV","oshi-wagyu":"jM7dSe7sCJ6Nsnuc7SPy7L","oshi-azul":"jYQT2dDmiamWjRRUVxF814","oshi-izakaya":"dJCFVpKsjRyv2p4cUDmVHb","pantene":"buW4fCKBFxwceXPK1MgSdH","quatro":"29dfebMjGP14t5EJy5Zvbq","realtor":"osEMcwT5a2yRzhCsU8EHV4","stonestyle":"bY6wy4WAABpZt2gf1CvHD2","symphony":"rW9VzBraGRd2DPuc4kdt7n","tne-v":"hysoUndkiJvhH2VvDPrUrK","vtb":"mBG5BJs5ZeQkkRncuNEEnN","yandex-pet":"tUEDVB9j4KFD38J47dWZsE"};
 // vertical reels: [key, title, subtitle, category]. Preview + poster in video/v/, full version on Kinescope.
-const VCATS=[["all","All"],["food","Food"],["bar","Bars"],["events","Events & Music"],["brands","Brands"],["experts","Experts & Real estate"]];
+const VCATS=[["all",L("All","Все")],["food",L("Food","Еда")],["bar",L("Bars","Бары")],["events",L("Events & Music","Ивенты и музыка")],["brands",L("Brands","Бренды")],["experts",L("Experts & Real estate","Эксперты и недвижимость")]];
 const VERTICAL=[
   ["oshi-omakase","OSHI","Wagyu omakase, chef's counter","food"],["oshi-uni","OSHI","Sea urchin, chef's table","food"],["oshi-formats","OSHI","Omakase & izakaya","food"],
   ["oshi-tenset","OSHI","Ten wagyu courses","food"],["oshi-aesth","OSHI","Restaurant aesthetics","food"],["mend-pizza","Mendeleev","Signature dish","food"],
@@ -383,7 +395,9 @@ const VERTICAL=[
   ["vtb","VTB × Pushkin Card","Blogger integration","brands"],["yandex-pet","Yandex","Ad integration","brands"],["gadgess","Gadgess","Product demo","brands"],
   ["symphony","Symphony 34","Real estate tour","experts"],["realtor","Realtor blog","Expert talking head","experts"],["cameraman","Cameraman never die","My own reel","experts"]
 ].filter(r=>VKS[r[0]]).map(([k,t,s,c])=>({k,t,s,c,src:`video/v/${k}-prev.mp4`,poster:`video/v/${k}.jpg`,full:ksu(VKS[k])}));
-const VREEL={k:"reel-v",t:"Showreel",s:"Vertical cut",c:"reel",src:"video/v/reel-v-prev.mp4",poster:"video/v/reel-v.jpg",full:"video/reel-v.mp4"};
+const VRU={"oshi-omakase":[,"Омакасе с вагю у стойки шефа"],"oshi-uni":[,"Морские ежи у стола шефа"],"oshi-formats":[,"Омакасе и идзакая"],"oshi-tenset":[,"Десять подач вагю"],"oshi-aesth":[,"Эстетика ресторана"],"mend-pizza":["Менделеев","Фирменное блюдо"],arman:["Арман Царукян","Хаш, история шефа"],"oshi-azul":[,"Дегустация Clase Azul"],"mend-bartender":["Бар Менделеев","Бармен в деле"],"mend-grisha":["Бар Менделеев","История коктейля"],"mend-jazz":["Джаз в Менделееве","Джазовый вечер"],quatro:["Кватро · Кремль","Концерт, выход на сцену"],"hawaii-v":[,"Рилс с ивента"],"tne-v":["Транснефть Энерго","Рилс с форума"],dibrova:["День рождения","Частное мероприятие"],stonestyle:[,"Музыкальный клип"],narimana:["Алена Наримана","Клип"],pantene:[,"Интеграция у блогера"],borjomi:[,"Интеграция у блогера"],lenor:[,"Интеграция у блогера"],kuper:[,"Интеграция у блогера"],vtb:["ВТБ × Пушкинская карта","Интеграция у блогера"],"yandex-pet":["Яндекс","Рекламная интеграция"],gadgess:[,"Демонстрация продукта"],symphony:["Симфония 34","Обзор недвижимости"],realtor:["Блог риелтора","Эксперт в кадре"],cameraman:[,"Мой рилс"]};
+if(RU)VERTICAL.forEach(w=>{const r=VRU[w.k];if(r){if(r[0])w.t=r[0];if(r[1])w.s=r[1]}});
+const VREEL={k:"reel-v",t:L("Showreel","Шоурил"),s:L("Vertical cut","Вертикальная версия"),c:"reel",src:"video/v/reel-v-prev.mp4",poster:"video/v/reel-v.jpg",full:"video/reel-v.mp4"};
 const W = (k,t,s,o={}) => [k,{t,s,src:o.noprev?"":`video/h/${k}-prev.mp4`,poster:`video/h/${k}.jpg`,full:o.yt?"":KS[k]?ksu(KS[k]):o.nofull?"":`video/h/${k}-web.mp4`,yt:o.yt||""}];
 const WORKS = Object.fromEntries([
   W("wedding","Anna & Anton","Wedding celebration"),
@@ -421,26 +435,28 @@ const WORKS = Object.fromEntries([
   W("leoleo","Leo Leo","YouTube project",{noprev:1,yt:"MHImUsgC75I"})
 ]);
 WORKS.reel={t:"Showreel 2026",s:"One minute of everything",src:"video/h/reel-prev.mp4",poster:"video/h/reel.jpg",full:ksu(KS.reel),yt:""};
+const WRU={wedding:["Анна и Антон","Свадьба"],kadril:[,"Шоу в заведении"],hawaii:[,"Тематическая вечеринка"],roksana:[,"Клубное шоу, живой зал"],kukmara:[,"Новогодняя реклама"],invite:[,"Промо на 30 секунд"],lidertek:[,"Имиджевый фильм промышленного бренда"],mangazeya:[,"Корпоративный фильм"],rampam:[,"Концерт, большая сцена"],lariona:[,"Ежегодное шоу на сцене"],tdd:["Три дня дождя","Живой концерт"],lida:[,"Живой концерт"],saudi:[,"Международное событие, Эр-Рияд"],agile26:[,"Репортаж с конференции"],productconf:[,"Репортаж с конференции"],tne26:["Транснефть Энерго",],kaverlaver:[,"Промо группы"],leosnow:[,"Клип"],roxana:["Роксана Скрипка","Клип скрипачки"],boom:[,"Промо-ролик группы"],"car-cvet":[,"Детский танцевальный клип в рисованных декорациях"],"car-kamerun":[,"Танцевальный клип при свечах"],"car-cash":[,"Детский танцевальный клип в студии"],"car-drop":[,"Танцевальный клип: неон и дым"],sozdateli:["Создатели","Видеоподкаст"],lareine:[,"Серия интервью"],design:["Дизайн и ремонт","Видеоподкаст"],scrumpod:["Подкаст ScrumTrek","Менеджеры против чат-ботов, 1-й выпуск"],nokia:[,"Бизнес-история для YouTube"],show100a:["Шоу 100x · Сезон 1","Трейдинг-шоу"],show100b:["Шоу 100x · Сезон 3","Трейдинг-шоу"],myyt:["VALKRI на YouTube","Канал о видеосъёмке"],leoleo:[,"Проект для YouTube"],reel:["Шоурил 2026","Минута обо всём"]};
+if(RU)Object.entries(WRU).forEach(([k,[t,d]])=>{const w=WORKS[k];if(w){if(t)w.t=t;if(d)w.s=d}});
 // tabs: a category can hold any number of works; 4 random ones show each time.
 // Random tab: showreel first + 3 from everything
 const CATS = [
-  {n:"Random"},
-  {n:"Events",     k:["wedding","kadril","hawaii","roksana"]},
-  {n:"Commercial", k:["kukmara","invite","lidertek","mangazeya"]},
-  {n:"Concerts",   k:["rampam","lariona","tdd","lida"]},
-  {n:"Reportage",  k:["saudi","agile26","productconf","tne26"]},
-  {n:"Music",      k:["kaverlaver","boom","leosnow","roxana"]},
-  {n:"Dance",      k:["car-cvet","car-kamerun","car-cash","car-drop"]},
-  {n:"Podcasts",   k:["sozdateli","lareine","design","scrumpod"]},
+  {n:L("Random","Случайные")},
+  {n:L("Events","Ивенты"),     k:["wedding","kadril","hawaii","roksana"]},
+  {n:L("Commercial","Реклама"), k:["kukmara","invite","lidertek","mangazeya"]},
+  {n:L("Concerts","Концерты"),   k:["rampam","lariona","tdd","lida"]},
+  {n:L("Reportage","Репортаж"),  k:["saudi","agile26","productconf","tne26"]},
+  {n:L("Music","Музыка"),      k:["kaverlaver","boom","leosnow","roxana"]},
+  {n:L("Dance","Танцы"),      k:["car-cvet","car-kamerun","car-cash","car-drop"]},
+  {n:L("Podcasts","Подкасты"),   k:["sozdateli","lareine","design","scrumpod"]},
   {n:"YouTube",    k:["show100a","show100b","myyt","leoleo","nokia"]}
 ];
 // logo files in logos/ : [file name, width/height]
 const LOGOS = {"Pantene": ["pantene.svg", 5.13], "Yandex": ["yandex.svg", 3.91], "Always": ["always.svg", 2.03], "VK": ["vk.svg", 1], "Lenor": ["lenor.svg", 1.61], "VTB": ["vtb.svg", 2.71], "Borjomi": ["borjomi.svg", 4.97], "Beeline": ["beeline.svg", 4.76], "Godox": ["godox.svg", 3.48], "Moscow Metro": ["moscow-metro.svg", 1.44], "Essence": ["essence.svg", 2.34], "Gosuslugi": ["gosuslugi.svg", 4.35], "ALROSA": ["alrosa.svg", 2.19], "T-Bank": ["t-bank.svg", 3.24], "OZON": ["ozon.svg", 4.28], "Vkusno i tochka": ["vkusno-i-tochka.svg", 1.26], "Lamoda": ["lamoda.svg", 3.78], "Transneft Energo": ["transneft-energo.svg", 8.56], "ScrumTrek": ["scrumtrek.png", 1.98], "Kuper": ["kuper.png", 2.46], "Rive Gauche": ["rive-gauche.png", 5.2], "Tsvety.ru": ["tsvety-ru.png", 3.59], "Monarch": ["monarch.png", 2.42], "Svyatoy Istochnik": ["svyatoy-istochnik.png", 1.88], "Step": ["step.png", 2.6], "Laska": ["laska.png", 2.67], "Kukmara": ["kukmara.png", 4.81], "Medoff": ["medoff.png", 3.0], "Befree": ["befree.png", 3.2], "SkinArchitect": ["skinarchitect.png", 5.41], "Brendfree": ["brendfree.png", 4.67], "Kyros": ["kyros.png", 4.71], "FLY": ["fly.png", 2.15], "Medscan": ["medscan.png", 3.85], "InWhite Medical": ["inwhite.png", 3.03], "Barut Goya Hotel": ["barut-goya.png", 1.3], "Yalta-Intourist": ["yalta-intourist.png", 1.97], "CUVA": ["cuva.png", 3.09], "Topway Travel": ["topway.png", 1.34], "Elbrusman": ["elbrusman.png", 6.11], "Podporusami Club": ["podporusami.png", 3.14], "Saudi Cup": ["saudi-cup.png", 1.96], "Mendeleev Bar": ["mendeleev-bar.png", 3.35], "VK Fest": ["vk-fest.png", 1.93], "VOICE Beauty Awards": ["voice.png", 2.22], "Prioritet": ["prioritet.png", 4.35], "National Priorities": ["nacionalnye-prioritety.png", 3.35], "Movement of the First": ["dvizhenie-pervyh.png", 2.31], "Pushkin Card": ["pushkin-card.png", 2.93], "Hertsen Oncology Institute": ["hertsen.png", 3.76], "Freewell": ["freewell.png", 6.61], "Amaran": ["amaran.png", 4.96], "Portkeys": ["portkeys.png", 4.27], "TTArtisan": ["ttartisan.png", 5.71], "Lensgo": ["lensgo.png", 4.81], "Comica": ["comica.png", 4.78]};
 const SERVICES = [
-  {role:"Camera",             t:"Footage that sells the room",  d:"Cinema light and camera movement that make your place look as good as it feels."},
-  {role:"Editing & Color",    t:"Cut to keep them watching",    d:"Rhythm, sound and color that hold attention to the last second. One shoot, vertical and horizontal versions."},
-  {role:"Idea & Strategy",    t:"Content that brings bookings", d:"Ideas built around your goal: sales, bookings, followers. Tested on my own 20K+ audience first."},
-  {role:"Script & Direction", t:"A story people remember",      d:"I write the script and direct the shoot. Even your staff will look natural on camera."}
+  {role:L("Camera","Съёмка"), t:L("Footage that sells the room","Кадры, которые продают"), d:L("Cinema light and camera movement that make your place look as good as it feels.","Киношный свет и движение камеры: на экране ваше место выглядит так же круто, как вживую.")},
+  {role:L("Editing & Color","Монтаж и цвет"), t:L("Cut to keep them watching","Монтаж, который досматривают"), d:L("Rhythm, sound and color that hold attention to the last second. One shoot, vertical and horizontal versions.","Ритм, звук и цвет держат внимание до последней секунды. Одна съёмка — вертикальная и горизонтальная версии.")},
+  {role:L("Idea & Strategy","Идея и стратегия"), t:L("Content that brings bookings","Контент, который приводит гостей"), d:L("Ideas built around your goal: sales, bookings, followers. Tested on my own 20K+ audience first.","Идеи под вашу цель: продажи, брони, подписчики. Сначала проверяю на своей аудитории 20K+.")},
+  {role:L("Script & Direction","Сценарий и режиссура"), t:L("A story people remember","История, которую запомнят"), d:L("I write the script and direct the shoot. Even your staff will look natural on camera.","Пишу сценарий и режиссирую съёмку. Даже ваш персонал будет естественно выглядеть в кадре.")}
 ];
 const SHOOT = ["vertical content","brand films","events","concerts","music videos","podcasts"];
 const CONTACTS = [
@@ -453,7 +469,10 @@ const CONTACTS = [
 ];
 /* ================================================= */
 
-document.querySelectorAll("[data-since]").forEach(e=>{const n=new Date().getFullYear()-+e.dataset.since;e.dataset.to=n;e.textContent=n});
+if(RU){document.documentElement.lang="ru";document.title="Valkri Production — видеопродакшн";
+ document.querySelectorAll("[data-ru]").forEach(e=>e.innerHTML=e.dataset.ru);}
+{const lg=document.getElementById("lang");if(lg){lg.textContent=RU?"EN":"RU";lg.href="?lang="+(RU?"en":"ru")}}
+document.querySelectorAll("[data-since]").forEach(e=>{const n=new Date().getFullYear()-+e.dataset.since;e.dataset.to=n;e.textContent=n;const y=e.parentNode.querySelector(".yr");if(y)y.textContent=RU?ruPlural(n,"год","года","лет"):(n===1?"year":"years")});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slot=(src,label,poster)=>src?`<video muted loop playsinline preload="none" ${poster?`poster="${esc(poster)}"`:""} data-src="${esc(src)}"></video>`:`<div class="ph">${label}</div>`;
 const tri='<span class="tri"></span>';
@@ -466,7 +485,7 @@ if(hsrc)document.getElementById("heroBg").innerHTML=`<video autoplay muted loop 
 
 // flying letters
 const h1=document.getElementById("h1");let k=0;
-h1.querySelectorAll("span").forEach(sp=>{sp.innerHTML=[...sp.textContent].map(c=>c===" "?" ":`<span class="ch" style="animation-delay:${(k++)*35}ms">${esc(c)}</span>`).join("")});
+h1.querySelectorAll("span").forEach(sp=>{sp.innerHTML=sp.textContent.split(" ").map(w=>`<span class="w">${[...w].map(c=>`<span class="ch" style="animation-delay:${(k++)*35}ms">${esc(c)}</span>`).join("")}</span>`).join(" ")});
 
 
 // About block: reveal + count-up each time it scrolls into view
@@ -532,7 +551,7 @@ const showCat=(i,anim)=>{cat=(i+CATS.length)%CATS.length;
   grid.classList.remove("fade")};
  if(anim){grid.classList.add("fade");setTimeout(draw,250)}else draw()};
 tabs.onclick=e=>{const b=e.target.closest("[data-c]");if(b&&+b.dataset.c!==cat)showCat(+b.dataset.c,1)};
-document.getElementById("shoot").innerHTML="<b>One person from idea to final cut</b> — fewer briefs, faster results, no lost vision";
+document.getElementById("shoot").innerHTML=L("<b>One person from idea to final cut</b> — fewer briefs, faster results, no lost vision","<b>Один человек от идеи до финального монтажа</b> — меньше брифов, быстрее результат, ничего не теряется по пути");
 document.getElementById("svc").innerHTML=SERVICES.map(s=>`<article style="--tilt:${((Math.random()<.5?-1:1)*(0.7+Math.random()*0.9)).toFixed(2)}deg"><div class="sc"><span class="sticker">${esc(s.role)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></article>`).join("");
 document.getElementById("tg").href=CONTACTS.find(c=>c.tg).u;
 const cu=n=>CONTACTS.find(c=>c.n===n).u;
@@ -597,7 +616,7 @@ document.querySelectorAll("[data-reel]").forEach(b=>b.onclick=()=>open(REELS[b.d
 
 document.getElementById("close").onclick=close;
 const cp=document.getElementById("copy");
-cp.onclick=async()=>{try{await navigator.clipboard.writeText("valkriprd@gmail.com");cp.textContent="Copied ✓"}catch(e){cp.textContent="Select & copy"}setTimeout(()=>cp.textContent="Copy",2500)};
+cp.onclick=async()=>{try{await navigator.clipboard.writeText("valkriprd@gmail.com");cp.textContent=L("Copied ✓","Скопировано ✓")}catch(e){cp.textContent=L("Select & copy","Выделите и скопируйте")}setTimeout(()=>cp.textContent=L("Copy","Скопировать"),2500)};
 modal.onclick=e=>{if(e.target===modal)close()};
 addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 }
