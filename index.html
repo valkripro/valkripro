@@ -240,6 +240,28 @@ html,body{overflow-x:hidden;max-width:100%}
  .contact #links{flex-wrap:wrap;justify-content:center;gap:8px}
  .contact #links .btn{min-height:42px;padding:0 11px;font-size:13px;border-width:2px}
 }
+
+/* views counter: odometer readout, one reveal; rows get proof links later (VIEWS[].u) */
+.views .num{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 .18em;font-family:Anton,sans-serif;font-size:clamp(58px,13.5vw,212px);line-height:.9;color:var(--lime);letter-spacing:-.01em;margin:0}
+.views .grp{display:inline-flex}
+.views .dg{display:inline-block;height:1em;overflow:hidden;line-height:1}
+.views .dg i{display:block;font-style:normal;transform:translateY(0);transition:transform 1.6s cubic-bezier(.2,.9,.25,1) var(--dl,0s)}
+.views .dg i span{display:block;height:1em}
+.views.on .dg i{transform:translateY(calc(var(--n) * -1em))}
+.views .lead{font-size:clamp(18px,2vw,24px);margin:18px 0 0;max-width:620px}
+.views .src{color:var(--mute);font-size:14px;margin:6px 0 0}
+.views .bar{display:flex;height:14px;margin:40px 0 0;gap:3px}
+.views .bar b{display:block;height:100%;background:var(--lime);border-radius:2px}
+.views ol{list-style:none;margin:18px 0 0;padding:0;columns:2;column-gap:56px}
+.views li{break-inside:avoid;display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.views li .k{display:flex;align-items:flex-start;gap:10px;flex:1}
+.views li .k i{margin-top:7px}
+.views li .k i{width:10px;height:10px;border-radius:2px;background:var(--lime);flex:none}
+.views li small{color:var(--mute);font-size:13px}
+.views li .v{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;flex:none}
+.views li a{color:inherit;text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:3px}
+@media(max-width:700px){.views ol{columns:1}.views .num{font-size:18.5vw}}
+@media(prefers-reduced-motion:reduce){.views .dg i{transition:none}}
 </style>
 </head>
 <body>
@@ -303,6 +325,16 @@ html,body{overflow-x:hidden;max-width:100%}
 </section>
 
 <div class="ticker" aria-label="Clients"><div class="track" id="ticker"></div><div class="track rev" id="ticker2"></div></div>
+
+<section class="band views" id="views">
+  <div class="wrap">
+    <p class="num" id="vnum" aria-label="108 408 431 views">108 408 431</p>
+    <p class="lead">views on videos I shot and edited</p>
+    <p class="src">Instagram, TikTok and YouTube, counted November 2026</p>
+    <div class="bar" id="vbar" aria-hidden="true"></div>
+    <ol id="vlist"></ol>
+  </div>
+</section>
 
 <section class="band" id="work">
   <div class="wrap">
@@ -603,6 +635,24 @@ const step=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+18),beha
 document.getElementById("prev").onclick=()=>step(-1);document.getElementById("next").onclick=()=>step(1);
 rail.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 
+
+// views block. u = proof link (add when ready); rows sum to TOTAL
+{const VIEWS=[
+ {t:"Client Reels",s:"29 videos",v:38077266},
+ {t:"Bambi Show",s:"2 videos",v:30423000},
+ {t:"Alexander Naumov",s:"55 videos",v:17000000},
+ {t:"Kate Moko",s:"1 video",v:9000000},
+ {t:"SRCSM",s:"2 videos",v:7000000},
+ {t:"Other projects",s:"my Instagram and YouTube, 100X Show, Prioritet, OZON and more",v:6908165}
+];
+const total=VIEWS.reduce((a,r)=>a+r.v,0),fmt=n=>n.toLocaleString("en-US").replace(/,/g," ");
+const op=[1,.78,.6,.45,.32,.2];
+const vn=document.getElementById("vnum");let di=0;
+vn.innerHTML=fmt(total).split(" ").map(g=>`<span class="grp">${[...g].map(d=>`<span class="dg"><i style="--n:${d};--dl:${(di++)*0.06}s">${[...Array(10).keys()].map(x=>`<span>${x}</span>`).join("")}</i></span>`).join("")}</span>`).join("");
+document.getElementById("vbar").innerHTML=VIEWS.map((r,i)=>`<b style="flex:${r.v};opacity:${op[i]}"></b>`).join("");
+document.getElementById("vlist").innerHTML=VIEWS.map((r,i)=>`<li><span class="k"><i style="opacity:${op[i]}"></i><span>${r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>`:esc(r.t)}<br><small>${esc(r.s)}</small></span></span><span class="v">${fmt(r.v)}</span></li>`).join("");
+const vs=document.getElementById("views");
+new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.35)vs.classList.add("on");else if(!e.isIntersecting)vs.classList.remove("on")}),{threshold:[0,.35]}).observe(vs);}
 // modal player
 const modal=document.getElementById("modal"),box=document.getElementById("box");
 const open=(src,v)=>{box.className="box"+(v?" v":"");box.innerHTML=src?(/^https:\/\/kinescope\.io\//.test(src)?`<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen frameborder="0"></iframe>`:`<video controls autoplay playsinline src="${esc(src)}"></video>`):`<div class="ph">VIDEO GOES HERE</div>`;modal.classList.add("on")};
