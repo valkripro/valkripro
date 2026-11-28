@@ -383,6 +383,7 @@ const VERTICAL=[
   ["vtb","VTB × Pushkin Card","Blogger integration","brands"],["yandex-pet","Yandex","Ad integration","brands"],["gadgess","Gadgess","Product demo","brands"],
   ["symphony","Symphony 34","Real estate tour","experts"],["realtor","Realtor blog","Expert talking head","experts"],["cameraman","Cameraman never die","My own reel","experts"]
 ].filter(r=>VKS[r[0]]).map(([k,t,s,c])=>({k,t,s,c,src:`video/v/${k}-prev.mp4`,poster:`video/v/${k}.jpg`,full:ksu(VKS[k])}));
+const VREEL={k:"reel-v",t:"Showreel",s:"Vertical cut",c:"reel",src:"video/v/reel-v-prev.mp4",poster:"video/v/reel-v.jpg",full:"video/reel-v.mp4"};
 const W = (k,t,s,o={}) => [k,{t,s,src:o.noprev?"":`video/h/${k}-prev.mp4`,poster:`video/h/${k}.jpg`,full:o.yt?"":KS[k]?ksu(KS[k]):o.nofull?"":`video/h/${k}-web.mp4`,yt:o.yt||""}];
 const WORKS = Object.fromEntries([
   W("wedding","Anna & Anton","Wedding celebration"),
@@ -504,7 +505,7 @@ vtabs.innerHTML=VCATS.map((c,i)=>`<button role="tab" data-v="${i}">${esc(c[1])}<
 const drawV=i=>{vcat=i;vtabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j===i));
  const c=VCATS[i][0];
  if(c==="all"){const by={};VERTICAL.forEach(w=>(by[w.c]=by[w.c]||[]).push(w));Object.values(by).forEach(a=>a.sort(()=>Math.random()-.5));vlist=[];
-  for(let n=0;vlist.length<VERTICAL.length;n++)VCATS.slice(1).forEach(([k])=>{if(by[k]&&by[k][n])vlist.push(by[k][n])})}
+  for(let n=0;vlist.length<VERTICAL.length;n++)VCATS.slice(1).forEach(([k])=>{if(by[k]&&by[k][n])vlist.push(by[k][n])});vlist.unshift(VREEL)}
  else vlist=VERTICAL.filter(w=>w.c===c);
  const r=document.getElementById("rail");r.querySelectorAll("video").forEach(v=>{if(window.io)io.unobserve(v);v.pause();v.removeAttribute("src");v.load()});
  r.innerHTML=vlist.map((w,j)=>`<button class="phone" data-kind="v" data-i="${j}"><div class="scr">${slot(w.src,"9:16",w.poster)}</div><h3>${esc(w.t)}</h3><p>${esc(w.s)}</p></button>`).join("");
