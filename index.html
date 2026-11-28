@@ -226,14 +226,12 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
 /* phone fixes: no sideways drag, centred hero, readable text over video, smaller sticker, apps in one row */
 html,body{overflow-x:hidden;max-width:100%}
 @media(max-width:600px){
- .hero{padding:0 22px 60px;justify-content:center}
- .hero-in{width:100%;text-align:center;display:flex;flex-direction:column;align-items:center}
- .hero h1{margin-left:0}
- .hero p{margin:14px auto 22px;text-shadow:0 1px 14px #000}
- .hero .row{justify-content:center}
+ .hero{padding:0 22px 60px 32px}
+ .hero p{text-shadow:0 1px 14px #000}
+ .rec{left:16px !important}.tc{right:16px !important}
  .hero::after{background:linear-gradient(180deg,#0a0a0a66 0%,#0a0a0a00 22%,#0a0a0a00 38%,#0a0a0aa8 58%,#0a0a0af2 100%)}
  .hero .sticker{font-size:11px;padding:4px 10px;box-shadow:3px 3px 0 #000}
- .hero > .sticker{position:absolute;z-index:3;top:126px;left:50%;right:auto;bottom:auto;transform:translateX(-50%) rotate(-3deg);white-space:nowrap}
+ .hero > .sticker{position:absolute;z-index:3;top:142px;left:auto;right:30px;bottom:auto;transform:rotate(3deg) translateZ(0);backface-visibility:hidden;outline:1px solid transparent;-webkit-font-smoothing:antialiased;white-space:nowrap}
  .contact #links{flex-wrap:nowrap;gap:6px}
  .contact #links .btn{min-height:42px;padding:0 11px;font-size:13px;border-width:2px}
 }
