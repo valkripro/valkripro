@@ -14,7 +14,7 @@
    PICTURE: full-screen showreel behind the viewfinder; phone-shaped vertical tiles.
    COLOUR and TYPE: black ground, lime #c6ff3d as the one voice, red only for REC and the reel button. Anton + Inter + Permanent Marker stickers.
    LAYOUT: hero reel → about → logo ticker → vertical rail → horizontal grid → services → contact. */
-:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f3f3ee;--mute:#9a9a94;--lime:#c6ff3d;--red:#ff2d2d;--line:#262626;--card:#141414}
+:root{color-scheme:dark;--bg:#0a0a0a;--ink:#f3f3ee;--mute:#9a9a94;--lime:#c6ff3d;--red:#dc2626;--line:#262626;--card:#141414}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -189,6 +189,12 @@ body{overflow-x:clip}
 .contact h2 .w{display:inline-block}
 @media(prefers-reduced-motion:reduce){.js [data-anim] .a{opacity:1;transform:var(--to,none)}}
 
+
+/* micro red accents */
+.plus,.stats b .plus{color:var(--red);display:inline;font:inherit;margin:0;opacity:1}
+.head p{position:relative;padding-left:14px}
+.head p::before{content:"";position:absolute;left:0;top:.35em;width:3px;height:1.05em;background:var(--red);border-radius:2px}
+
 /* contact */
 .contact{background:var(--lime);color:#0a0a0a;text-align:center}
 .contact h2{font-size:clamp(52px,11vw,150px);line-height:.88}
@@ -281,12 +287,12 @@ html,body{overflow-x:hidden;max-width:100%}
 <section class="band" id="about">
   <div class="wrap about">
     <div>
-      <div class="big rv"><span class="cnt" data-to="56">56</span>+<small>brands I've worked with</small></div>
+      <div class="big rv"><span class="cnt" data-to="56">56</span><span class="plus">+</span><small>brands I've worked with</small></div>
       <div class="stats">
         <div class="rv" style="--d:.35s"><b><span class="cnt" data-to="6">6</span> years</b><span>in commercial production</span></div>
         <div class="rv" style="--d:.45s"><b><span class="cnt" data-to="19">19</span> years</b><span>in editing, since 2007</span></div>
         <div class="rv" style="--d:.55s"><b>3 in 1</b><span>director, DOP and editor</span></div>
-        <div class="rv" style="--d:.65s"><b><span class="cnt" data-to="20">20</span>K+</b><span>followers on my own blog</span></div>
+        <div class="rv" style="--d:.65s"><b><span class="cnt" data-to="20">20</span>K<span class="plus">+</span></b><span>followers on my own blog</span></div>
       </div>
     </div>
     <div>
