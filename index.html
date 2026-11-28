@@ -217,7 +217,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
 .modal.on{display:flex}
 .modal .box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;max-height:85vh;background:#111;border-radius:14px;overflow:hidden}
 .modal .box.v{width:auto;height:min(85vh,900px);aspect-ratio:9/16}
-.modal video{width:100%;height:100%;object-fit:contain;background:#000}
+.modal video,.modal iframe{width:100%;height:100%;object-fit:contain;background:#000;border:0;display:block}
 .modal .x{position:absolute;top:14px;right:16px;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font-size:24px;cursor:pointer}
 
 @media(max-width:900px){nav ul{display:none}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}}
@@ -360,7 +360,7 @@ html,body{overflow-x:hidden;max-width:100%}
    src = path to a video file (e.g. "video/yandex.mp4"). Empty = placeholder. */
 const HERO_LOOP = {desktop:"video/loop-h.mp4", mobile:"video/loop-v.mp4"};   // short muted loops
 const HERO_POSTER = {desktop:"video/poster-h.jpg", mobile:"video/poster-v.jpg"}; // first frame while loading
-const REELS = {h:"video/reel-h.mp4", v:"video/reel-v.mp4"};                 // full showreels with sound
+const REELS = {h:"https://kinescope.io/embed/h5YNP4TLmLMg86squng2SM?autoplay=1", v:"video/reel-v.mp4"};                 // full showreels with sound
 // order = most recognisable first; later each name gets its logo file
 const CLIENTS = ["Pantene", "Yandex", "Always", "VK", "Saudi Cup", "Lenor", "VTB", "Borjomi", "Barut Goya Hotel", "Beeline", "Godox", "Moscow Metro", "Essence", "Gosuslugi", "Amaran", "ALROSA", "Monarch", "T-Bank", "OZON", "Yalta-Intourist", "Vkusno i tochka", "Mendeleev Bar", "Lamoda", "Transneft Energo", "Kuper", "CUVA", "Pushkin Card", "Freewell", "Svyatoy Istochnik", "Comica", "Movement of the First", "TTArtisan", "National Priorities", "Portkeys", "Hertsen Oncology Institute", "Tsyb Radiology Center", "Lensgo", "Rive Gauche", "Zhukovsky Airport", "VK Fest", "Laska", "Step", "VOICE Beauty Awards", "Medscan", "InWhite Medical", "Befree", "Brendfree", "Kukmara", "Topway Travel", "Prioritet", "ScrumTrek", "Medoff", "SkinArchitect", "Kyros", "FLY", "Elbrusman", "Podporusami Club", "Tsvety.ru"];
 const VERTICAL = [
@@ -372,7 +372,10 @@ const VERTICAL = [
   {t:"Brand",      s:"Product reel",         src:""}
 ];
 // horizontal works by key. yt = opens on YouTube instead of the player
-const W = (k,t,s,o={}) => [k,{t,s,src:o.noprev?"":`video/h/${k}-prev.mp4`,poster:`video/h/${k}.jpg`,full:o.yt||o.nofull?"":`video/h/${k}-web.mp4`,yt:o.yt||""}];
+// full-quality versions hosted on Kinescope (embed ids)
+const KS={wedding:"rZoJLuzwpFxCHrNaVdXWm3",kadril:"gSqbp6YcFM4iVk7qG7yyYa",hawaii:"5Uf72dqJpgcFj6wgR2YnEB",roksana:"km7Uv23UnNhYmauzxMy21A",kukmara:"nFuTgkKtoQ2iD4LmcJVU3d",invite:"quWAqqwMCzvPZfMiFi1k6n",lidertek:"wPCqVkoBk2GYJNhCHuRDzw",mangazeya:"oZEjokzKoAqH5BafZhwRnc",rampam:"8EX8NMNvny6DPH2EfTXj2w",lariona:"85PcNSYPFfAZKEAGkaXUbL",saudi:"8kYKikJHb53a1j26J9aL9L",agile26:"mdQgvwUUZHiAbYJjSJmhhN",productconf:"nWkLj1gPvjrpK18KigmzQx",tne26:"srB4my7aZMNwgBL8tCRGP4",kaverlaver:"45hc1jtre56uGYeANEgL2L",leosnow:"asgquFgVYefxZngvhE1vJK",roxana:"7eAUCQZacx7ji3DceDgZUw",boom:"9XBdQ3X1Yz8YGQATthmqYz","car-cvet":"nrdUH1VbkTXweXdCVfUfZu","car-kamerun":"bSDxLgxt1aR1FLxN6TrJk1","car-cash":"dUetTHkfzLawipU2NLSyc2","car-drop":"vXnwtSNLwCH8MeSHXp8qf8",reel:"h5YNP4TLmLMg86squng2SM"};
+const ksu=id=>"https://kinescope.io/embed/"+id+"?autoplay=1";
+const W = (k,t,s,o={}) => [k,{t,s,src:o.noprev?"":`video/h/${k}-prev.mp4`,poster:`video/h/${k}.jpg`,full:o.yt?"":KS[k]?ksu(KS[k]):o.nofull?"":`video/h/${k}-web.mp4`,yt:o.yt||""}];
 const WORKS = Object.fromEntries([
   W("wedding","Anna & Anton","Wedding celebration"),
   W("kadril","Kadril","Live show in a venue"),
@@ -408,7 +411,7 @@ const WORKS = Object.fromEntries([
   W("myyt","VALKRI on YouTube","Videography channel",{noprev:1,yt:"oxjUbSDBcx8"}),
   W("leoleo","Leo Leo","YouTube project",{noprev:1,yt:"MHImUsgC75I"})
 ]);
-WORKS.reel={t:"Showreel 2026",s:"One minute of everything",src:"video/h/reel-prev.mp4",poster:"video/h/reel.jpg",full:"video/reel-h.mp4",yt:""};
+WORKS.reel={t:"Showreel 2026",s:"One minute of everything",src:"video/h/reel-prev.mp4",poster:"video/h/reel.jpg",full:ksu(KS.reel),yt:""};
 // tabs: a category can hold any number of works; 4 random ones show each time.
 // Random tab: showreel first + 3 from everything
 const CATS = [
@@ -564,7 +567,7 @@ rail.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="
 
 // modal player
 const modal=document.getElementById("modal"),box=document.getElementById("box");
-const open=(src,v)=>{box.className="box"+(v?" v":"");box.innerHTML=src?`<video controls autoplay playsinline src="${esc(src)}"></video>`:`<div class="ph">VIDEO GOES HERE</div>`;modal.classList.add("on")};
+const open=(src,v)=>{box.className="box"+(v?" v":"");box.innerHTML=src?(/^https:\/\/kinescope\.io\//.test(src)?`<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen frameborder="0"></iframe>`:`<video controls autoplay playsinline src="${esc(src)}"></video>`):`<div class="ph">VIDEO GOES HERE</div>`;modal.classList.add("on")};
 const close=()=>{modal.classList.remove("on");box.innerHTML=""};
 document.querySelectorAll("[data-reel]").forEach(b=>b.onclick=()=>open(REELS[b.dataset.reel],b.dataset.reel==="v"));
 document.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>{const v=b.dataset.kind==="v";{const w=VERTICAL[b.dataset.i];open(w.full||w.src,v)}});
