@@ -7,7 +7,7 @@
 <meta name="description" content="Valkri Production — videographer and video production in Da Nang, Vietnam. Commercial video, Reels and brand films for hotels, restaurants and brands in Vietnam, Thailand, Bali, China, UAE (Dubai), Saudi Arabia and Turkey.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Permanent+Marker&family=Oswald:wght@600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 /* VOICE: hip-hop cover confidence, but clean enough for a five-star hotel.
    IDEA: the page behaves like a camera viewfinder — REC dot, frame corners, running timecode.
@@ -253,7 +253,6 @@ html,body{overflow-x:hidden;max-width:100%}
       <a id="s-ig" href="#" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.3-3.3a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg></a>
       <a id="s-wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
     </div>
-    <a class="lang" id="lang" href="?lang=ru">RU</a>
     <a class="btn lime" href="#contact" data-ru="Обсудить">Let's talk</a>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i><i></i><i></i></button>
   </div>
@@ -362,11 +361,7 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <script>
 {
-const RU=(()=>{let q=null;try{q=new URLSearchParams(location.search).get("lang")}catch(e){}
- if(q==="ru"||q==="en"){try{localStorage.setItem("lang",q)}catch(e){}return q==="ru"}
- try{const s=localStorage.getItem("lang");if(s)return s==="ru"}catch(e){}
- let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
- return /^(Europe\/(Moscow|Minsk|Kaliningrad|Samara|Volgograd|Saratov|Ulyanovsk|Astrakhan|Kirov|Simferopol)|Asia\/(Yekaterinburg|Omsk|Novosibirsk|Barnaul|Tomsk|Novokuznetsk|Krasnoyarsk|Irkutsk|Chita|Yakutsk|Khandyga|Vladivostok|Ust-Nera|Magadan|Sakhalin|Srednekolymsk|Kamchatka|Anadyr))$/.test(tz)})();
+const RU=false; // Russian version switched off for now; detection code kept in git history (f086d35)
 const L=(en,ru)=>RU&&ru?ru:en;
 const ruPlural=(n,a,b,c)=>{const m=n%100,d=n%10;return m>10&&m<20?c:d===1?a:d>1&&d<5?b:c};
 /* ======== EDIT HERE: your files and links ========
