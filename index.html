@@ -284,8 +284,8 @@ html,body{overflow-x:hidden;max-width:100%}
     <div>
       <div class="big rv"><span class="cnt" data-to="56">56</span>+<small>brands I've worked with</small></div>
       <div class="stats">
-        <div class="rv" style="--d:.35s"><b><span class="cnt" data-to="6">6</span> years</b><span>in commercial production</span></div>
-        <div class="rv" style="--d:.45s"><b><span class="cnt" data-to="19">19</span> years</b><span>in editing, since 2007</span></div>
+        <div class="rv" style="--d:.35s"><b><span class="cnt" data-to="6" data-since="2020">6</span> years</b><span>in commercial production</span></div>
+        <div class="rv" style="--d:.45s"><b><span class="cnt" data-to="19" data-since="2007">19</span> years</b><span>in editing, since 2007</span></div>
         <div class="rv" style="--d:.55s"><b>3 in 1</b><span>director, DOP and editor</span></div>
         <div class="rv" style="--d:.65s"><b><span class="cnt" data-to="20">20</span>K+</b><span>followers on my own blog</span></div>
       </div>
@@ -451,6 +451,7 @@ const CONTACTS = [
 ];
 /* ================================================= */
 
+document.querySelectorAll("[data-since]").forEach(e=>{const n=new Date().getFullYear()-+e.dataset.since;e.dataset.to=n;e.textContent=n});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slot=(src,label,poster)=>src?`<video muted loop playsinline preload="none" ${poster?`poster="${esc(poster)}"`:""} data-src="${esc(src)}"></video>`:`<div class="ph">${label}</div>`;
 const tri='<span class="tri"></span>';
