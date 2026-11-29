@@ -61,7 +61,8 @@ h2{font-size:clamp(40px,7vw,88px)}
 @media(max-width:900px){.burger{display:block}nav .soc{display:none}}
 
 /* nav */
-nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:linear-gradient(#0a0a0acc,#0a0a0a00)}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:linear-gradient(#0a0a0acc,#0a0a0a00);transition:background .3s}
+nav.solid{background:rgba(10,10,10,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .logo{font-family:Anton,Oswald,sans-serif;font-size:clamp(20px,2.2vw,26px);text-decoration:none;letter-spacing:1px;white-space:nowrap}
 .logo span{color:var(--lime)}
 nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-weight:500}
@@ -246,6 +247,7 @@ html,body{overflow-x:hidden;max-width:100%}
  .contact #links .btn{min-height:42px;padding:0 11px;font-size:13px;border-width:2px}
 }
 
+.contact .watch{margin:28px 0 0;font-size:15px;opacity:.75}.contact .watch a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -357,6 +359,7 @@ html,body{overflow-x:hidden;max-width:100%}
     </div>
     <span class="mail-l" data-ru="Или выберите мессенджер">Or pick your app</span>
     <div class="row" id="links"></div>
+    <p class="watch" id="watch"></p>
   </div>
 </section>
 
@@ -484,8 +487,8 @@ const CONTACTS = [
   {n:"WhatsApp",  u:"https://wa.me/79154151691"},
   {n:"Zalo",      u:"https://zalo.me/0362104781"},
   {n:"Instagram", u:"https://instagram.com/valkri.prd"},
-  {n:"YouTube",   u:"https://www.youtube.com/@VALKRIPROD"},
-  {n:"TikTok",    u:"https://www.tiktok.com/@valkriprd"}
+  {n:"YouTube",   u:"https://www.youtube.com/@VALKRIPROD", watch:true},
+  {n:"TikTok",    u:"https://www.tiktok.com/@valkriprd", watch:true}
 ];
 /* ================================================= */
 
@@ -579,7 +582,9 @@ document.getElementById("tg").href=CONTACTS.find(c=>c.tg).u;
 const cu=n=>CONTACTS.find(c=>c.n===n).u;
 document.getElementById("s-tg").href=cu("Telegram");document.getElementById("s-ig").href=cu("Instagram");document.getElementById("s-wa").href=cu("WhatsApp");
 document.querySelector("nav .btn").href=CONTACTS.find(c=>c.tg).u;document.querySelector("nav .btn").target="_blank";
-document.getElementById("links").innerHTML=CONTACTS.filter(c=>!c.tg).map(c=>`<a class="btn${c.main?" main":""}" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a>`).join("");
+{const nv=document.querySelector("nav"),f=()=>nv.classList.toggle("solid",scrollY>innerHeight*.6);addEventListener("scroll",f,{passive:true});f();}
+document.getElementById("watch").innerHTML="Watch more of my work on "+CONTACTS.filter(c=>c.watch).map(c=>`<a href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a>`).join(" and ");
+document.getElementById("links").innerHTML=CONTACTS.filter(c=>!c.tg&&!c.watch).map(c=>`<a class="btn${c.main?" main":""}" href="${esc(c.u)}" target="_blank" rel="noopener">${esc(c.n)}</a>`).join("");
 
 // What I do + Contact: elements fly in on scroll, replay on every return
 {const rmA=matchMedia("(prefers-reduced-motion: reduce)").matches;
