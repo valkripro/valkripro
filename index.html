@@ -108,6 +108,9 @@ html[lang=ru] .hero h1{font-size:clamp(34px,6vw,92px)}
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
 .about .big{font-size:clamp(90px,16vw,220px);color:var(--lime);line-height:.85;margin-top:24px}
+.about .big.views{font-size:clamp(54px,5.6vw,86px);line-height:.95;letter-spacing:-.01em}.about .big.views .cnt{white-space:nowrap}
+@media(max-width:600px){.about .big.views{font-size:14.5vw}}
+.about .big .proof{display:table;margin-top:10px;font-family:Inter,sans-serif;font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--lime);text-decoration:underline;text-underline-offset:4px}
 .about .big small{display:block;font-size:clamp(20px,2.1vw,30px);line-height:1.1;color:var(--ink);letter-spacing:1px;margin-top:18px}
 
 .about p{font-size:clamp(17px,1.6vw,20px);color:#d6d6cf;margin:0 0 16px}.about p:first-child{margin-top:.2em}.about p:last-child{margin-bottom:0}
@@ -243,27 +246,6 @@ html,body{overflow-x:hidden;max-width:100%}
  .contact #links .btn{min-height:42px;padding:0 11px;font-size:13px;border-width:2px}
 }
 
-/* views counter: odometer readout, one reveal; rows get proof links later (VIEWS[].u) */
-.views .num{display:flex;flex-wrap:wrap;align-items:flex-end;gap:0 .18em;font-family:Anton,sans-serif;font-size:clamp(58px,13.5vw,212px);line-height:.9;color:var(--lime);letter-spacing:-.01em;margin:0}
-.views .grp{display:inline-flex}
-.views .dg{display:inline-block;height:1em;overflow:hidden;line-height:1}
-.views .dg i{display:block;font-style:normal;transform:translateY(0);transition:transform 1.6s cubic-bezier(.2,.9,.25,1) var(--dl,0s)}
-.views .dg i span{display:block;height:1em}
-.views.on .dg i{transform:translateY(calc(var(--n) * -1em))}
-.views .lead{font-size:clamp(18px,2vw,24px);margin:18px 0 0;max-width:620px}
-.views .src{color:var(--mute);font-size:14px;margin:6px 0 0}
-.views .bar{display:flex;height:14px;margin:40px 0 0;gap:3px}
-.views .bar b{display:block;height:100%;background:var(--lime);border-radius:2px}
-.views ol{list-style:none;margin:18px 0 0;padding:0;columns:2;column-gap:56px}
-.views li{break-inside:avoid;display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
-.views li .k{display:flex;align-items:flex-start;gap:10px;flex:1}
-.views li .k i{margin-top:7px}
-.views li .k i{width:10px;height:10px;border-radius:2px;background:var(--lime);flex:none}
-.views li small{color:var(--mute);font-size:13px}
-.views li .v{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap;flex:none}
-.views li a{color:inherit;text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:3px}
-@media(max-width:700px){.views ol{columns:1}.views .num{font-size:18.5vw}}
-@media(prefers-reduced-motion:reduce){.views .dg i{transition:none}}
 </style>
 </head>
 <body>
@@ -310,11 +292,12 @@ html,body{overflow-x:hidden;max-width:100%}
 <section class="band" id="about">
   <div class="wrap about">
     <div>
-      <div class="big rv"><span class="cnt" data-to="56">56</span>+<small data-ru="брендов, с которыми я работал">brands I've worked with</small></div>
+      <div class="big views rv"><span class="cnt" data-to="108408431" data-fmt="1">108 408 431</span><small>views on videos I shot and edited <a class="proof" href="#work" id="toproof">See the proof: most viewed reels</a></small></div>
       <div class="stats">
-        <div class="rv" style="--d:.35s"><b><span class="cnt" data-to="6" data-since="2020">6</span> <i class="yr">years</i></b><span data-ru="в коммерческом продакшене">in commercial production</span></div>
-        <div class="rv" style="--d:.45s"><b><span class="cnt" data-to="19" data-since="2007">19</span> <i class="yr">years</i></b><span data-ru="в монтаже, с 2007 года">in editing, since 2007</span></div>
-        <div class="rv" style="--d:.55s"><b data-ru="3 в 1">3 in 1</b><span data-ru="режиссёр, оператор и монтажёр">director, DOP and editor</span></div>
+        <div class="rv" style="--d:.35s"><b><span class="cnt" data-to="56">56</span>+</b><span>brands I've worked with</span></div>
+        <div class="rv" style="--d:.45s"><b><span class="cnt" data-to="6" data-since="2020">6</span> <i class="yr">years</i></b><span data-ru="в коммерческом продакшене">in commercial production</span></div>
+        <div class="rv" style="--d:.55s"><b><span class="cnt" data-to="19" data-since="2007">19</span> <i class="yr">years</i></b><span data-ru="в монтаже, с 2007 года">in editing, since 2007</span></div>
+        
         <div class="rv" style="--d:.65s"><b><span class="cnt" data-to="20">20</span>K+</b><span data-ru="подписчиков в моём блоге">followers on my own blog</span></div>
       </div>
     </div>
@@ -328,15 +311,6 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <div class="ticker" aria-label="Clients"><div class="track" id="ticker"></div><div class="track rev" id="ticker2"></div></div>
 
-<section class="band views" id="views">
-  <div class="wrap">
-    <p class="num" id="vnum" aria-label="108 408 431 views">108 408 431</p>
-    <p class="lead">views on videos I shot and edited</p>
-    <p class="src">Instagram, TikTok and YouTube, counted November 2026</p>
-    <div class="bar" id="vbar" aria-hidden="true"></div>
-    <ol id="vlist"></ol>
-  </div>
-</section>
 
 <section class="band" id="work">
   <div class="wrap">
@@ -539,7 +513,7 @@ if(rm){ab.classList.add("on")}else{
  let run=0;
  const play=()=>{const id=++run;ab.classList.add("on");
   cs.forEach((c,n)=>{const to=+c.dataset.to,d=1400+n*150,t0=performance.now()+(n?350+n*100:0);
-   const tick=t=>{if(id!==run)return;const p=Math.min(Math.max((t-t0)/d,0),1);c.textContent=Math.round(to*(1-Math.pow(2,-10*p)));if(p<1)requestAnimationFrame(tick);else c.textContent=to};
+   const tick=t=>{if(id!==run)return;const p=Math.min(Math.max((t-t0)/d,0),1);const F=v=>c.dataset.fmt?v.toLocaleString("en-US").replace(/,/g," "):v;c.textContent=F(Math.round(to*(1-Math.pow(2,-10*p))));if(p<1)requestAnimationFrame(tick);else c.textContent=F(to)};
    requestAnimationFrame(tick)})};
  const reset=()=>{run++;ab.classList.remove("on");cs.forEach(c=>c.textContent="0")};
  // replays every time the block comes back into view; resets only once it is fully off screen
@@ -576,6 +550,7 @@ const drawV=i=>{vcat=i;vtabs.querySelectorAll("button").forEach((b,j)=>b.setAttr
  r.querySelectorAll("[data-kind]").forEach(b=>{const go=()=>{const w=vlist[b.dataset.i];open(w.full||w.src,true)};b.onclick=e=>{if(e.target.closest(".proof"))return;go()};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
  if(window.io)r.querySelectorAll("video[data-src]").forEach(v=>io.observe(v))};
 drawV(0);
+{const tp=document.getElementById("toproof");if(tp)tp.onclick=e=>{e.preventDefault();drawV(VCATS.findIndex(c=>c[0]==="top"));document.getElementById("rail").scrollIntoView({behavior:"smooth",block:"center"})}}
 vtabs.onclick=e=>{const b=e.target.closest("[data-v]");if(b&&+b.dataset.v!==vcat)drawV(+b.dataset.v)};
 // horizontal: category tabs, 4 tiles each
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -653,23 +628,6 @@ document.getElementById("prev").onclick=()=>step(-1);document.getElementById("ne
 rail.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
 
 
-// views block. u = proof link (add when ready); rows sum to TOTAL
-{const VIEWS=[
- {t:"Client Reels",s:"29 videos",v:38077266},
- {t:"Bembi Show",s:"2 videos on TikTok",v:30423000,u:"https://vt.tiktok.com/ZSsyCyDuN/"},
- {t:"Alexander Naumov",s:"55 videos",v:17000000},
- {t:"Kate Moko",s:"1 video",v:9000000},
- {t:"SRCSM",s:"2 videos",v:7000000},
- {t:"Other projects",s:"my Instagram and YouTube, 100X Show, Prioritet, OZON and more",v:6908165}
-];
-const total=VIEWS.reduce((a,r)=>a+r.v,0),fmt=n=>n.toLocaleString("en-US").replace(/,/g," ");
-const op=[1,.78,.6,.45,.32,.2];
-const vn=document.getElementById("vnum");let di=0;
-vn.innerHTML=fmt(total).split(" ").map(g=>`<span class="grp">${[...g].map(d=>`<span class="dg"><i style="--n:${d};--dl:${(di++)*0.06}s">${[...Array(10).keys()].map(x=>`<span>${x}</span>`).join("")}</i></span>`).join("")}</span>`).join("");
-document.getElementById("vbar").innerHTML=VIEWS.map((r,i)=>`<b style="flex:${r.v};opacity:${op[i]}"></b>`).join("");
-document.getElementById("vlist").innerHTML=VIEWS.map((r,i)=>`<li><span class="k"><i style="opacity:${op[i]}"></i><span>${r.u?`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)}</a>`:esc(r.t)}<br><small>${esc(r.s)}</small></span></span><span class="v">${fmt(r.v)}</span></li>`).join("");
-const vs=document.getElementById("views");
-new IntersectionObserver(es=>es.forEach(e=>{if(e.intersectionRatio>=.35)vs.classList.add("on");else if(!e.isIntersecting)vs.classList.remove("on")}),{threshold:[0,.35]}).observe(vs);}
 // modal player
 const modal=document.getElementById("modal"),box=document.getElementById("box");
 const open=(src,v)=>{box.className="box"+(v?" v":"");box.innerHTML=src?(/^https:\/\/kinescope\.io\//.test(src)?`<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen frameborder="0"></iframe>`:`<video controls autoplay playsinline src="${esc(src)}"></video>`):`<div class="ph">VIDEO GOES HERE</div>`;modal.classList.add("on")};
