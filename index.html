@@ -403,7 +403,7 @@ if(RU)VERTICAL.forEach(w=>{const r=VRU[w.k];if(r){if(r[0])w.t=r[0];if(r[1])w.s=r
 const KP="https://kinescopecdn.net/ba959ee2-44f4-4c0f-b419-492549b6f94f/posters/";
 // most viewed: proof link u opens the original post; n = views as shown on the platform
 const MOST=[
- {k:"bembi",t:"@bembi.show",s:"Dance trend",n:30100000,u:"https://vt.tiktok.com/ZSsyCyDuN/",net:"TikTok",e:"cByP6F3WULPUUX9RS3G7C4",src:"video/v/bembi-prev.mp4",poster:"video/v/bembi.jpg"},
+ {k:"bembi",t:"@bembi.show",s:"Dance trend",n:30100000,l:1100000,c:8910,u:"https://vt.tiktok.com/ZSsyCyDuN/",net:"TikTok",e:"cByP6F3WULPUUX9RS3G7C4",src:"video/v/bembi-prev.mp4",poster:"video/v/bembi.jpg"},
  {k:"arman-mv",t:"Arman Tsarukyan",s:"UFC fighter",n:12994565,l:378094,c:4471,u:"https://www.instagram.com/reel/DSaHO1kjK7b/",e:"8xmEyzr67NYxtPcdZ53SHb",p:"544b6bc9-b2d1-40e7-bd18-ef79b45829f4/md/01a225bd-a5f6-7bef-9246-d9639da8ed52.jpg"},
  {k:"naumov-trick",t:"Alexander Naumov",s:"Illusionist, magic trick",n:12359042,l:486749,c:5100,u:"https://youtube.com/shorts/FdERmAg3tL8",net:"YouTube",yt:"FdERmAg3tL8"},
  {k:"alknv-meet",t:"@alknv",s:"Movie-style reel",n:4797887,l:167387,c:1107,u:"https://www.instagram.com/reel/DDSIK6WMZjE/",e:"6q4ghKg36JCJxu5D7j6BBr",p:"332cac14-af35-48f6-b123-5aaae570d32c/md/01a225bd-a582-7941-ad54-7494d6ce0eea.jpg"},
@@ -415,7 +415,7 @@ const MOST=[
  {k:"efrem",t:"@efremenkovvvva",s:"Pregnancy announcement",n:1721648,l:63282,c:811,u:"https://www.instagram.com/reel/Csic8tBgMJI/",e:"6kEQjpfasd4toHn9JrhsL5",p:"0e43402b-7eba-497c-aa2b-87669880464b/md/01a225bc-a826-7258-9da6-9d63c6faa2fb.jpg"},
  {k:"dirz-1000",t:"@dirz_beauty",s:"Referral promo",n:1706860,l:55100,c:1018,u:"https://www.instagram.com/reel/C-lENfRi4rd/",e:"5JAXVKgaiPBKV5p3DqpDQy",p:"479b8552-436f-4f89-b223-c04c4d7b1470/md/01a225bc-afc0-766a-8785-98aab8f45e46.jpg"}
 ].map(w=>({c:"top",net:"Instagram",...w,poster:w.poster||(w.yt?`https://i.ytimg.com/vi/${w.yt}/oar2.jpg`:KP+w.p),full:w.yt?`https://www.youtube.com/embed/${w.yt}?autoplay=1&rel=0`:ksu(w.e)}));
-const nfmt=n=>n>=1e6?(Math.round(n/1e5)/10).toString().replace(/\.0$/,"")+"M":n>=1e5?Math.round(n/1e3)+"K":n>=1e3?(Math.round(n/100)/10).toString().replace(/\.0$/,"")+"K":String(n);
+const nfmt=n=>n>=1e6?(Math.floor(n/1e5)/10).toString().replace(/\.0$/,"")+"M":n>=1e5?Math.floor(n/1e3)+"K":n>=1e3?(Math.floor(n/100)/10).toString().replace(/\.0$/,"")+"K":String(n);
 const IC={l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.5.7-1.3 2.2-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',c:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg>'};
 const VREEL={k:"reel-v",t:L("Showreel","Шоурил"),s:L("Vertical cut","Вертикальная версия"),c:"reel",src:"video/v/reel-v-prev.mp4",poster:"video/v/reel-v.jpg",full:"video/reel-v.mp4"};
 const W = (k,t,s,o={}) => [k,{t,s,src:o.noprev?"":`video/h/${k}-prev.mp4`,poster:`video/h/${k}.jpg`,full:o.yt?"":KS[k]?ksu(KS[k]):o.nofull?"":`video/h/${k}-web.mp4`,yt:o.yt||""}];
@@ -550,7 +550,7 @@ const drawV=i=>{vcat=i;vtabs.querySelectorAll("button").forEach((b,j)=>b.setAttr
  const r=document.getElementById("rail");r.querySelectorAll("video").forEach(v=>{if(window.io)io.unobserve(v);v.pause();v.removeAttribute("src");v.load()});
  r.innerHTML=vlist.map((w,j)=>`<div class="phone" role="button" tabindex="0" data-kind="v" data-i="${j}"><div class="scr">${slot(w.src,"9:16",w.poster)}${w.n?`<span class="vw"><b>${nfmt(w.n)}</b><span class="vl">views</span>${w.l?`<span class="eng"><span>${IC.l}${nfmt(w.l)}</span><span>${IC.c}${nfmt(w.c)}</span></span>`:""}</span>`:""}</div><h3>${esc(w.t)}</h3><p>${esc(w.s)}${w.u?` · <a class="proof" href="${esc(w.u)}" target="_blank" rel="noopener">${esc(w.net)} ↗</a>`:""}</p></div>`).join("");
  r.scrollLeft=0;
- r.querySelectorAll("[data-kind]").forEach(b=>{const go=()=>{const w=vlist[b.dataset.i];open(w.full||w.src,true)};b.onclick=e=>{if(e.target.closest(".proof"))return;go()};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+ r.querySelectorAll("[data-kind]").forEach(b=>{const go=()=>{const w=vlist[b.dataset.i];if(w.c==="top"&&w.u){window.open(w.u,"_blank","noopener");return}open(w.full||w.src,true)};b.onclick=e=>{if(e.target.closest(".proof"))return;go()};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
  if(window.io)r.querySelectorAll("video[data-src]").forEach(v=>io.observe(v))};
 drawV(0);
 {const tp=document.getElementById("toproof");if(tp)tp.onclick=e=>{e.preventDefault();drawV(VCATS.findIndex(c=>c[0]==="top"));document.getElementById("rail").scrollIntoView({behavior:"smooth",block:"center"})}}
