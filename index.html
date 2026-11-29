@@ -155,6 +155,8 @@ body{overflow-x:clip}
 .phone:nth-child(odd) .scr{transform:rotate(-1.5deg)}.phone:nth-child(even) .scr{transform:rotate(1.5deg)}
 .phone:hover .scr,.phone:focus-visible .scr{transform:rotate(0) scale(1.03);border-color:var(--lime)}
 .phone video,.wide video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone .vw{position:absolute;left:10px;right:10px;bottom:10px;background:var(--lime);color:#000;border-radius:10px;padding:7px 10px;font-size:13px;line-height:1.2}.phone .vw b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:24px;letter-spacing:.01em}
+.phone .proof{white-space:nowrap;color:var(--ink);text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:3px}
 .phone h3,.wide h3{font-size:22px;margin-top:14px}
 .phone p,.wide p{margin:2px 0 0;color:var(--mute);font-size:14px}
 
@@ -410,7 +412,7 @@ const KS={wedding:"rZoJLuzwpFxCHrNaVdXWm3",kadril:"gSqbp6YcFM4iVk7qG7yyYa",hawai
 const ksu=id=>"https://kinescope.io/embed/"+id+"?autoplay=1";
 const VKS={"oshi-omakase":"rYSFGPhUugG7v5LFTaG1rj","oshi-tenset":"tHioZDcc9wMmRccKMT8tdY","oshi-formats":"ee94yg9EYo8YB521nULvqm","narimana":"cekrWPjzXbwrkuCn5emJLN","arman":"8kzKhGLXLhkDvhrdtwmT58","dibrova":"c9QySaa71AfrGiGrpzncqW","borjomi":"u3TjbMhgHf7EMKBLGNjs8x","cameraman":"b1ihbFDmNrjR4F1Pg5PXKe","gadgess":"7yLn8hcQejmSMSLMuuHUuu","hawaii-v":"s6nQmvKpmJPo1Ks7H9Jwd3","kuper":"qiTa2LQSxM2p1CpLy61Rf9","lenor":"66idvPeq5e9Pwr34m49kj6","mend-pizza":"3fJbVEXTywX7Ram8Zc7fS9","mend-bartender":"9dkyr8bL9414ho4UkcJSkF","mend-grisha":"i2VVYMqV8R3Hthuin9x5Zt","mend-jazz":"tkvqUEDXwC3eWiMAcjvUKg","oshi-aesth":"oq8gGTvJgrtP4GjCvA4MVR","oshi-uni":"kkJToUM9CtkstPBJ2AP7TV","oshi-wagyu":"jM7dSe7sCJ6Nsnuc7SPy7L","oshi-azul":"jYQT2dDmiamWjRRUVxF814","oshi-izakaya":"dJCFVpKsjRyv2p4cUDmVHb","pantene":"buW4fCKBFxwceXPK1MgSdH","quatro":"29dfebMjGP14t5EJy5Zvbq","realtor":"osEMcwT5a2yRzhCsU8EHV4","stonestyle":"bY6wy4WAABpZt2gf1CvHD2","symphony":"rW9VzBraGRd2DPuc4kdt7n","tne-v":"hysoUndkiJvhH2VvDPrUrK","vtb":"mBG5BJs5ZeQkkRncuNEEnN","yandex-pet":"tUEDVB9j4KFD38J47dWZsE"};
 // vertical reels: [key, title, subtitle, category]. Preview + poster in video/v/, full version on Kinescope.
-const VCATS=[["all",L("All","Все")],["food",L("Food","Еда")],["bar",L("Bars","Бары")],["events",L("Events & Music","Ивенты и музыка")],["brands",L("Brands","Бренды")],["experts",L("Experts & Real estate","Эксперты и недвижимость")]];
+const VCATS=[["all",L("All","Все")],["top",L("Most viewed","Больше всего просмотров")],["food",L("Food","Еда")],["bar",L("Bars","Бары")],["events",L("Events & Music","Ивенты и музыка")],["brands",L("Brands","Бренды")],["experts",L("Experts & Real estate","Эксперты и недвижимость")]];
 const VERTICAL=[
   ["oshi-omakase","OSHI","Wagyu omakase, chef's counter","food"],["oshi-uni","OSHI","Sea urchin, chef's table","food"],["oshi-formats","OSHI","Omakase & izakaya","food"],
   ["oshi-tenset","OSHI","Ten wagyu courses","food"],["oshi-aesth","OSHI","Restaurant aesthetics","food"],["mend-pizza","Mendeleev","Signature dish","food"],
@@ -424,6 +426,20 @@ const VERTICAL=[
 ].filter(r=>VKS[r[0]]).map(([k,t,s,c])=>({k,t,s,c,src:`video/v/${k}-prev.mp4`,poster:`video/v/${k}.jpg`,full:ksu(VKS[k])}));
 const VRU={"oshi-omakase":[,"Омакасе с вагю у стойки шефа"],"oshi-uni":[,"Морские ежи у стола шефа"],"oshi-formats":[,"Омакасе и идзакая"],"oshi-tenset":[,"Десять подач вагю"],"oshi-aesth":[,"Эстетика ресторана"],"mend-pizza":["Менделеев","Фирменное блюдо"],arman:["Арман Царукян","Хаш, история шефа"],"oshi-azul":[,"Дегустация Clase Azul"],"mend-bartender":["Бар Менделеев","Бармен в деле"],"mend-grisha":["Бар Менделеев","История коктейля"],"mend-jazz":["Джаз в Менделееве","Джазовый вечер"],quatro:["Кватро · Кремль","Концерт, выход на сцену"],"hawaii-v":[,"Рилс с ивента"],"tne-v":["Транснефть Энерго","Рилс с форума"],dibrova:["День рождения","Частное мероприятие"],stonestyle:[,"Музыкальный клип"],narimana:["Алена Наримана","Клип"],pantene:[,"Интеграция у блогера"],borjomi:[,"Интеграция у блогера"],lenor:[,"Интеграция у блогера"],kuper:[,"Интеграция у блогера"],vtb:["ВТБ × Пушкинская карта","Интеграция у блогера"],"yandex-pet":["Яндекс","Рекламная интеграция"],gadgess:[,"Демонстрация продукта"],symphony:["Симфония 34","Обзор недвижимости"],realtor:["Блог риелтора","Эксперт в кадре"],cameraman:[,"Мой рилс"]};
 if(RU)VERTICAL.forEach(w=>{const r=VRU[w.k];if(r){if(r[0])w.t=r[0];if(r[1])w.s=r[1]}});
+const KP="https://kinescopecdn.net/ba959ee2-44f4-4c0f-b419-492549b6f94f/posters/";
+// most viewed: proof link u opens the original post; n = views as shown on the platform
+const MOST=[
+ {k:"bembi",t:"@bembi.show",s:"Dance trend",n:"30.1M",u:"https://vt.tiktok.com/ZSsyCyDuN/",net:"TikTok",e:"mpfmNamcPqeukmWGGqnuoH",src:"video/v/bembi-prev.mp4",poster:"video/v/bembi.jpg"},
+ {k:"arman-mv",t:"Arman Tsarukyan",s:"UFC fighter",n:12994565,u:"https://www.instagram.com/reel/DSaHO1kjK7b/",e:"8xmEyzr67NYxtPcdZ53SHb",p:"544b6bc9-b2d1-40e7-bd18-ef79b45829f4/md/01a225bd-a5f6-7bef-9246-d9639da8ed52.jpg"},
+ {k:"alknv-meet",t:"@alknv",s:"Movie-style reel",n:4797887,u:"https://www.instagram.com/reel/DDSIK6WMZjE/",e:"6q4ghKg36JCJxu5D7j6BBr",p:"332cac14-af35-48f6-b123-5aaae570d32c/md/01a225bd-a582-7941-ad54-7494d6ce0eea.jpg"},
+ {k:"aniuta-wheelie",t:"@aniuta.mini",s:"Motorcycle wheelie",n:3391500,u:"https://www.instagram.com/reel/CuCHPsMOzv5/",e:"7HvwcpDrC5LG9fxu77HZHi",p:"c738ec0d-ec22-4533-a2f6-9cc81def1ca2/md/01a225bc-bf4c-7019-ab73-4c8424042ea8.jpg"},
+ {k:"alknv-awk",t:"@alknv",s:"Comedy sketch",n:2477137,u:"https://www.instagram.com/reel/DWULTDRDRDF/",e:"g7oxc65yNVzKD5GUnDu83h",p:"bf2262f7-97ef-4304-a348-a916d1727807/md/01a225bc-abd1-7239-b318-a5ff1653b936.jpg"},
+ {k:"dirz-massage",t:"@dirz_beauty",s:"Spa promo",n:2312906,u:"https://www.instagram.com/reel/C_-3eK9CN8m/",e:"eoqnfph72TnuQA5Q3a29WT",p:"7b371123-ebb6-442a-9bb7-387ef7cc3127/md/01a225bc-af87-7440-a55b-7e26c8b44a3c.jpg"},
+ {k:"kulik",t:"@kulikushaa",s:"Lifestyle sketch",n:2111255,u:"https://www.instagram.com/reel/CxnMxXYMNVX/",e:"2YwtFfXZVCs8fSwuKH3nqh",p:"8a79c5a2-35ed-4eb9-8d5f-8a0b57c8c5bb/md/01a225bc-af3d-7945-b770-507f5a2f8524.jpg"},
+ {k:"efrem",t:"@efremenkovvvva",s:"Pregnancy announcement",n:1721648,u:"https://www.instagram.com/reel/Csic8tBgMJI/",e:"6kEQjpfasd4toHn9JrhsL5",p:"0e43402b-7eba-497c-aa2b-87669880464b/md/01a225bc-a826-7258-9da6-9d63c6faa2fb.jpg"},
+ {k:"dirz-1000",t:"@dirz_beauty",s:"Referral promo",n:1706860,u:"https://www.instagram.com/reel/C-lENfRi4rd/",e:"5JAXVKgaiPBKV5p3DqpDQy",p:"479b8552-436f-4f89-b223-c04c4d7b1470/md/01a225bc-afc0-766a-8785-98aab8f45e46.jpg"}
+].map(w=>({c:"top",net:"Instagram",...w,poster:w.poster||KP+w.p,full:ksu(w.e)}));
+const nfmt=n=>typeof n==="number"?n.toLocaleString("en-US").replace(/,/g," "):n;
 const VREEL={k:"reel-v",t:L("Showreel","Шоурил"),s:L("Vertical cut","Вертикальная версия"),c:"reel",src:"video/v/reel-v-prev.mp4",poster:"video/v/reel-v.jpg",full:"video/reel-v.mp4"};
 const W = (k,t,s,o={}) => [k,{t,s,src:o.noprev?"":`video/h/${k}-prev.mp4`,poster:`video/h/${k}.jpg`,full:o.yt?"":KS[k]?ksu(KS[k]):o.nofull?"":`video/h/${k}-web.mp4`,yt:o.yt||""}];
 const WORKS = Object.fromEntries([
@@ -501,7 +517,7 @@ if(RU){document.documentElement.lang="ru";document.title="Valkri Production — 
 {const lg=document.getElementById("lang");if(lg){lg.textContent=RU?"EN":"RU";lg.href="?lang="+(RU?"en":"ru")}}
 document.querySelectorAll("[data-since]").forEach(e=>{const n=new Date().getFullYear()-+e.dataset.since;e.dataset.to=n;e.textContent=n;const y=e.parentNode.querySelector(".yr");if(y)y.textContent=RU?ruPlural(n,"год","года","лет"):(n===1?"year":"years")});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const slot=(src,label,poster)=>src?`<video muted loop playsinline preload="none" ${poster?`poster="${esc(poster)}"`:""} data-src="${esc(src)}"></video>`:`<div class="ph">${label}</div>`;
+const slot=(src,label,poster)=>!src&&poster?`<img src="${esc(poster)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:src?`<video muted loop playsinline preload="none" ${poster?`poster="${esc(poster)}"`:""} data-src="${esc(src)}"></video>`:`<div class="ph">${label}</div>`;
 const tri='<span class="tri"></span>';
 
 // hero loop: phone gets the vertical cut, desktop the horizontal one
@@ -552,11 +568,12 @@ const drawV=i=>{vcat=i;vtabs.querySelectorAll("button").forEach((b,j)=>b.setAttr
  const c=VCATS[i][0];
  if(c==="all"){const by={};VERTICAL.forEach(w=>(by[w.c]=by[w.c]||[]).push(w));Object.values(by).forEach(a=>a.sort(()=>Math.random()-.5));vlist=[];
   for(let n=0;vlist.length<VERTICAL.length;n++)VCATS.slice(1).forEach(([k])=>{if(by[k]&&by[k][n])vlist.push(by[k][n])});vlist.unshift(VREEL)}
+ else if(c==="top")vlist=MOST;
  else vlist=VERTICAL.filter(w=>w.c===c);
  const r=document.getElementById("rail");r.querySelectorAll("video").forEach(v=>{if(window.io)io.unobserve(v);v.pause();v.removeAttribute("src");v.load()});
- r.innerHTML=vlist.map((w,j)=>`<button class="phone" data-kind="v" data-i="${j}"><div class="scr">${slot(w.src,"9:16",w.poster)}</div><h3>${esc(w.t)}</h3><p>${esc(w.s)}</p></button>`).join("");
+ r.innerHTML=vlist.map((w,j)=>`<div class="phone" role="button" tabindex="0" data-kind="v" data-i="${j}"><div class="scr">${slot(w.src,"9:16",w.poster)}${w.n?`<span class="vw"><b>${nfmt(w.n)}</b> views</span>`:""}</div><h3>${esc(w.t)}</h3><p>${esc(w.s)}${w.u?` · <a class="proof" href="${esc(w.u)}" target="_blank" rel="noopener">${esc(w.net)} ↗</a>`:""}</p></div>`).join("");
  r.scrollLeft=0;
- r.querySelectorAll("[data-kind]").forEach(b=>b.onclick=()=>{const w=vlist[b.dataset.i];open(w.full||w.src,true)});
+ r.querySelectorAll("[data-kind]").forEach(b=>{const go=()=>{const w=vlist[b.dataset.i];open(w.full||w.src,true)};b.onclick=e=>{if(e.target.closest(".proof"))return;go()};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
  if(window.io)r.querySelectorAll("video[data-src]").forEach(v=>io.observe(v))};
 drawV(0);
 vtabs.onclick=e=>{const b=e.target.closest("[data-v]");if(b&&+b.dataset.v!==vcat)drawV(+b.dataset.v)};
