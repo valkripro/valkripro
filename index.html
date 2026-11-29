@@ -418,7 +418,7 @@ const MOST=[
  {k:"naumov-beer",t:"Alexander Naumov",s:"Bar bet life hack",n:1806586,l:67223,c:565,u:"https://youtube.com/shorts/1ttFu5tcV4c",net:"YouTube",yt:"1ttFu5tcV4c"},
  {k:"efrem",t:"@efremenkovvvva",s:"Pregnancy announcement",n:1721648,l:63282,c:811,u:"https://www.instagram.com/reel/Csic8tBgMJI/",e:"6kEQjpfasd4toHn9JrhsL5",p:"0e43402b-7eba-497c-aa2b-87669880464b/md/01a225bc-a826-7258-9da6-9d63c6faa2fb.jpg"},
  {k:"dirz-1000",t:"@dirz_beauty",s:"Referral promo",n:1706860,l:55100,c:1018,u:"https://www.instagram.com/reel/C-lENfRi4rd/",e:"5JAXVKgaiPBKV5p3DqpDQy",p:"479b8552-436f-4f89-b223-c04c4d7b1470/md/01a225bc-afc0-766a-8785-98aab8f45e46.jpg"}
-].map(w=>({c:"top",net:"Instagram",...w,poster:w.poster||(w.yt?`https://i.ytimg.com/vi/${w.yt}/oar2.jpg`:KP+w.p),full:w.yt?`https://www.youtube.com/embed/${w.yt}?autoplay=1&rel=0`:ksu(w.e)}));
+].map(w=>({c:"top",net:"Instagram",...w,src:w.src||(w.yt?"":`video/v/${w.k}-prev.mp4`),poster:w.yt?`https://i.ytimg.com/vi/${w.yt}/oar2.jpg`:`video/v/${w.k}.jpg`,full:w.yt?`https://www.youtube.com/embed/${w.yt}?autoplay=1&rel=0`:ksu(w.e)}));
 const nfmt=n=>n>=1e6?(Math.floor(n/1e5)/10).toString().replace(/\.0$/,"")+"M":n>=1e5?Math.floor(n/1e3)+"K":n>=1e3?(Math.floor(n/100)/10).toString().replace(/\.0$/,"")+"K":String(n);
 const IC={l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.5.7-1.3 2.2-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',c:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg>'};
 const VREEL={k:"reel-v",t:L("Showreel","Шоурил"),s:L("Vertical cut","Вертикальная версия"),c:"reel",src:"video/v/reel-v-prev.mp4",poster:"video/v/reel-v.jpg",full:"video/reel-v.mp4"};
