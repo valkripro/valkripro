@@ -393,15 +393,15 @@ const VKS={"oshi-omakase":"rYSFGPhUugG7v5LFTaG1rj","oshi-tenset":"tHioZDcc9wMmRc
 // vertical reels: [key, title, subtitle, category]. Preview + poster in video/v/, full version on Kinescope.
 const VCATS=[["all",L("All","Все")],["top",L("Most viewed","Больше всего просмотров")],["food",L("Food","Еда")],["bar",L("Bars","Бары")],["events",L("Events & Music","Ивенты и музыка")],["brands",L("Brands","Бренды")],["experts",L("Experts & Real estate","Эксперты и недвижимость")]];
 const VERTICAL=[
-  ["oshi-omakase","OSHI","Wagyu omakase, chef's counter","food"],["oshi-uni","OSHI","Sea urchin, chef's table","food"],["oshi-formats","OSHI","Omakase & izakaya","food"],
-  ["oshi-tenset","OSHI","Ten wagyu courses","food"],["oshi-aesth","OSHI","Restaurant aesthetics","food"],["mend-pizza","Mendeleev","Signature dish","food"],
+  ["oshi-omakase","OSHI","Wagyu omakase, chef's counter","food"],["oshi-formats","OSHI","Omakase & izakaya","food"],
+  ["oshi-tenset","OSHI","Ten wagyu courses","food"],
   ["arman","Arman Tsarukyan","Khash, chef's story","food"],
-  ["oshi-azul","OSHI Bar","Clase Azul tasting","bar"],["mend-bartender","Mendeleev Bar","Bartender in action","bar"],["mend-grisha","Mendeleev Bar","Cocktail story","bar"],
-  ["mend-jazz","Mendeleev Jazz","Live jazz night","events"],["quatro","Quatro · Kremlin","Concert, stage entrance","events"],["hawaii-v","Hawaii Fit","Event reel","events"],
+  ["mend-bartender","Mendeleev Bar","Bartender in action","bar"],["mend-grisha","Mendeleev Bar","Cocktail story","bar"],
+  ["quatro","Quatro · Kremlin","Concert, stage entrance","events"],["hawaii-v","Hawaii Fit","Event reel","events"],
   ["tne-v","Transneft Energo","Forum reel","events"],["dibrova","Birthday party","Private event","events"],["stonestyle","Stone Style","Music clip","events"],["narimana","Alena Narimana","Music video","events"],
-  ["pantene","Pantene","Blogger integration","brands"],["borjomi","Borjomi","Blogger integration","brands"],["lenor","Lenor","Blogger integration","brands"],["kuper","Kuper","Blogger integration","brands"],
-  ["vtb","VTB × Pushkin Card","Blogger integration","brands"],["yandex-pet","Yandex","Ad integration","brands"],["gadgess","Gadgess","Product demo","brands"],
-  ["symphony","Symphony 34","Real estate tour","experts"],["realtor","Realtor blog","Expert talking head","experts"],["cameraman","Cameraman never die","My own reel","experts"]
+  ["borjomi","Borjomi","Blogger integration","brands"],["lenor","Lenor","Blogger integration","brands"],["kuper","Kuper","Blogger integration","brands"],
+  ["yandex-pet","Yandex","Ad integration","brands"],
+  ["symphony","Symphony 34","Real estate tour","experts"],["realtor","Realtor blog","Expert talking head","experts"]
 ].filter(r=>VKS[r[0]]).map(([k,t,s,c])=>({k,t,s,c,src:`video/v/${k}-prev.mp4`,poster:`video/v/${k}.jpg`,full:ksu(VKS[k])}));
 const VRU={"oshi-omakase":[,"Омакасе с вагю у стойки шефа"],"oshi-uni":[,"Морские ежи у стола шефа"],"oshi-formats":[,"Омакасе и идзакая"],"oshi-tenset":[,"Десять подач вагю"],"oshi-aesth":[,"Эстетика ресторана"],"mend-pizza":["Менделеев","Фирменное блюдо"],arman:["Арман Царукян","Хаш, история шефа"],"oshi-azul":[,"Дегустация Clase Azul"],"mend-bartender":["Бар Менделеев","Бармен в деле"],"mend-grisha":["Бар Менделеев","История коктейля"],"mend-jazz":["Джаз в Менделееве","Джазовый вечер"],quatro:["Кватро · Кремль","Концерт, выход на сцену"],"hawaii-v":[,"Рилс с ивента"],"tne-v":["Транснефть Энерго","Рилс с форума"],dibrova:["День рождения","Частное мероприятие"],stonestyle:[,"Музыкальный клип"],narimana:["Алена Наримана","Клип"],pantene:[,"Интеграция у блогера"],borjomi:[,"Интеграция у блогера"],lenor:[,"Интеграция у блогера"],kuper:[,"Интеграция у блогера"],vtb:["ВТБ × Пушкинская карта","Интеграция у блогера"],"yandex-pet":["Яндекс","Рекламная интеграция"],gadgess:[,"Демонстрация продукта"],symphony:["Симфония 34","Обзор недвижимости"],realtor:["Блог риелтора","Эксперт в кадре"],cameraman:[,"Мой рилс"]};
 if(RU)VERTICAL.forEach(w=>{const r=VRU[w.k];if(r){if(r[0])w.t=r[0];if(r[1])w.s=r[1]}});
