@@ -493,7 +493,7 @@ if(RU){document.documentElement.lang="ru";document.title="Valkri Production — 
 {const lg=document.getElementById("lang");if(lg){lg.textContent=RU?"EN":"RU";lg.href="?lang="+(RU?"en":"ru")}}
 document.querySelectorAll("[data-since]").forEach(e=>{const n=new Date().getFullYear()-+e.dataset.since;e.dataset.to=n;e.textContent=n;const y=e.parentNode.querySelector(".yr");if(y)y.textContent=RU?ruPlural(n,"год","года","лет"):(n===1?"year":"years")});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const slot=(src,label,poster)=>!src&&poster?`<img src="${esc(poster)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`:src?`<video muted loop playsinline preload="none" ${poster?`poster="${esc(poster)}"`:""} data-src="${esc(src)}"></video>`:`<div class="ph">${label}</div>`;
+const slot=(src,label,poster)=>!src&&poster?`<img src="${esc(poster)}" alt="" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block">`:src?`<video muted loop playsinline preload="none" ${poster?`poster="${esc(poster)}"`:""} data-src="${esc(src)}"></video>`:`<div class="ph">${label}</div>`;
 const tri='<span class="tri"></span>';
 
 // hero loop: phone gets the vertical cut, desktop the horizontal one
