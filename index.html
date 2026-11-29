@@ -146,9 +146,15 @@ html[lang=ru] .hero h1{font-size:clamp(34px,6vw,92px)}
 /* section heads */
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:34px}
 .head p{margin:8px 0 0;color:var(--mute);max-width:460px}
-.arrows{display:flex;gap:10px}
-.arrows button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
-.arrows button:hover{background:var(--lime);color:#000;border-color:var(--lime)}
+.railbar{display:flex;align-items:center;gap:28px;margin-top:2px}
+.rtrack{flex:1;height:2px;background:#2a2a2a;position:relative;border-radius:2px;overflow:hidden}.rtrack i{position:absolute;top:0;bottom:0;left:0;width:20%;background:var(--lime);border-radius:2px;transition:left .15s linear}
+.arrows{display:flex;gap:14px}
+.arrows button{display:grid;place-items:center;width:44px;height:36px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;transition:color .2s,transform .2s,opacity .2s}
+.arrows button svg{width:34px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.arrows button:hover{color:var(--lime)}#prev:hover{transform:translateX(-4px)}#next:hover{transform:translateX(4px)}
+.arrows button:disabled{opacity:.25;cursor:default;transform:none;color:var(--ink)}
+.rail.drag{scroll-snap-type:none;cursor:grabbing}.rail.drag *{pointer-events:none}
+@media(hover:hover){.rail{cursor:grab}}
 
 /* vertical rail */
 .rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;--g:calc(max(5vw,16px) + max(0px,(100vw - 2 * max(5vw,16px) - 1240px) / 2));margin-inline:calc(-1 * var(--g));padding:18px var(--g) 28px;scroll-padding-inline:var(--g)}
@@ -320,10 +326,10 @@ html,body{overflow-x:hidden;max-width:100%}
   <div class="wrap">
     <div class="head">
       <div><h2 data-ru="Вертикальные">Vertical</h2><p data-ru="Reels, TikTok, Shorts — снято под телефон с первого кадра">Reels, TikTok, Shorts — made for the phone from the first frame</p></div>
-      <div class="arrows"><button id="prev" aria-label="Previous">&larr;</button><button id="next" aria-label="Next">&rarr;</button></div>
     </div>
     <div class="tabs" id="vtabs" role="tablist"></div>
     <div class="rail" id="rail" tabindex="0"></div>
+    <div class="railbar"><div class="rtrack"><i id="rprog"></i></div><div class="arrows"><button id="prev" aria-label="Previous"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M30 8H3M9 2L3 8l6 6"/></svg></button><button id="next" aria-label="Next"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M2 8h27M23 2l6 6-6 6"/></svg></button></div></div>
   </div>
 </section>
 
@@ -645,6 +651,16 @@ const rail=document.getElementById("rail");
 const step=d=>rail.scrollBy({left:d*(rail.firstElementChild.offsetWidth+18),behavior:"smooth"});
 document.getElementById("prev").onclick=()=>step(-1);document.getElementById("next").onclick=()=>step(1);
 rail.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+{const pr=document.getElementById("rprog"),pv=document.getElementById("prev"),nx=document.getElementById("next");
+ const upd=()=>{const max=rail.scrollWidth-rail.clientWidth,w=rail.clientWidth/rail.scrollWidth;pr.style.width=(w*100)+"%";pr.style.left=(max>0?rail.scrollLeft/max*(1-w)*100:0)+"%";pv.disabled=rail.scrollLeft<4;nx.disabled=rail.scrollLeft>max-4};
+ rail.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);new MutationObserver(()=>setTimeout(upd,50)).observe(rail,{childList:true});upd();
+ // mouse drag to scroll; trackpad horizontal swipe works natively
+ let down=false,moved=false,x0=0,s0=0;
+ rail.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=rail.scrollLeft});
+ addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>6){moved=true;rail.classList.add("drag")}if(moved)rail.scrollLeft=s0-dx});
+ addEventListener("pointerup",()=>{if(!down)return;down=false;if(moved){const n=rail.firstElementChild.offsetWidth+18;rail.classList.remove("drag");rail.scrollTo({left:Math.round(rail.scrollLeft/n)*n,behavior:"smooth"})}});
+ rail.addEventListener("click",e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+}
 
 
 // modal player
