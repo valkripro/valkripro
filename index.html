@@ -424,7 +424,7 @@ const MOST=[
 const nfmt=n=>n>=1e6?(Math.floor(n/1e5)/10).toString().replace(/\.0$/,"")+"M":n>=1e5?Math.floor(n/1e3)+"K":n>=1e3?(Math.floor(n/100)/10).toString().replace(/\.0$/,"")+"K":String(n);
 const IC={l:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.5.7-1.3 2.2-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>',c:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg>'};
 const VREEL={k:"reel-v",t:L("Showreel","Шоурил"),s:L("Vertical cut","Вертикальная версия"),c:"reel",src:"video/v/reel-v-prev.mp4",poster:"video/v/reel-v.jpg",full:"video/reel-v.mp4"};
-const W = (k,t,s,o={}) => [k,{t,s,src:o.noprev?"":`video/h/${k}-prev.mp4`,poster:o.noprev&&o.yt?`https://i.ytimg.com/vi/${o.yt}/maxresdefault.jpg`:`video/h/${k}.jpg`,full:o.yt?"":KS[k]?ksu(KS[k]):o.nofull?"":`video/h/${k}-web.mp4`,yt:o.yt||""}];
+const W = (k,t,s,o={}) => [k,{t,s,src:o.noprev?"":`video/h/${k}-prev.mp4`,poster:o.noprev&&o.yt?`https://i.ytimg.com/vi/${o.yt}/${o.thumb||"maxresdefault"}.jpg`:`video/h/${k}.jpg`,full:o.yt?"":KS[k]?ksu(KS[k]):o.nofull?"":`video/h/${k}-web.mp4`,yt:o.yt||""}];
 const WORKS = Object.fromEntries([
   W("wedding","Anna & Anton","Wedding celebration"),
   W("kadril","Kadril","Live show in a venue"),
@@ -458,7 +458,7 @@ const WORKS = Object.fromEntries([
   W("show100a","100x Show · Season 1","Trading battle show",{yt:"MRuNUzASwgQ"}),
   W("show100b","100x Show · Season 3","Trading battle show",{yt:"Wr44u2WAubI"}),
   W("myyt","VALKRI on YouTube","Videography channel",{noprev:1,yt:"oxjUbSDBcx8"}),
-  W("leoleo","Leo Leo","YouTube project",{noprev:1,yt:"MHImUsgC75I"})
+  W("leoleo","Leo Leo","YouTube project",{noprev:1,yt:"MHImUsgC75I",thumb:"maxres3"})
 ]);
 WORKS.reel={t:"Showreel 2026",s:"One minute of everything",src:"video/h/reel-prev.mp4",poster:"video/h/reel.jpg",full:ksu(KS.reel),yt:""};
 const WRU={wedding:["Анна и Антон","Свадьба"],kadril:[,"Шоу в заведении"],hawaii:[,"Тематическая вечеринка"],roksana:[,"Клубное шоу, живой зал"],kukmara:[,"Новогодняя реклама"],invite:[,"Промо на 30 секунд"],lidertek:[,"Имиджевый фильм промышленного бренда"],mangazeya:[,"Корпоративный фильм"],rampam:[,"Концерт, большая сцена"],lariona:[,"Ежегодное шоу на сцене"],tdd:["Три дня дождя","Живой концерт"],lida:[,"Живой концерт"],saudi:[,"Международное событие, Эр-Рияд"],agile26:[,"Репортаж с конференции"],productconf:[,"Репортаж с конференции"],tne26:["Транснефть Энерго",],kaverlaver:[,"Промо группы"],leosnow:[,"Клип"],roxana:["Роксана Скрипка","Клип скрипачки"],boom:[,"Промо-ролик группы"],"car-cvet":[,"Детский танцевальный клип в рисованных декорациях"],"car-kamerun":[,"Танцевальный клип при свечах"],"car-cash":[,"Детский танцевальный клип в студии"],"car-drop":[,"Танцевальный клип: неон и дым"],sozdateli:["Создатели","Видеоподкаст"],lareine:[,"Серия интервью"],design:["Дизайн и ремонт","Видеоподкаст"],scrumpod:["Подкаст ScrumTrek","Менеджеры против чат-ботов, 1-й выпуск"],nokia:[,"Бизнес-история для YouTube"],show100a:["Шоу 100x · Сезон 1","Трейдинг-шоу"],show100b:["Шоу 100x · Сезон 3","Трейдинг-шоу"],myyt:["VALKRI на YouTube","Канал о видеосъёмке"],leoleo:[,"Проект для YouTube"],reel:["Шоурил 2026","Минута обо всём"]};
