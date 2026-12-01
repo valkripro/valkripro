@@ -580,7 +580,7 @@ const VPIN=["ai-dragon","ev-saudi","oshi-fish","lostfriend-1","yopshow","margo-h
 const drawV=i=>{vcat=i;vtabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",+b.dataset.v===i));
  const c=VCATS[i][0];
  if(c==="all"){const by={};VERTICAL.forEach(w=>(by[w.c]=by[w.c]||[]).push(w));Object.values(by).forEach(a=>a.sort(()=>Math.random()-.5));vlist=[];
-  const pin=VPIN.map(k=>VERTICAL.find(w=>w.k===k)).filter(Boolean);Object.keys(by).forEach(k=>by[k]=by[k].filter(w=>!VPIN.includes(w.k)));const rest=[];for(let n=0;rest.length<VERTICAL.length-pin.length;n++)VCATS.slice(1).forEach(([k])=>{if(by[k]&&by[k][n])rest.push(by[k][n])});vlist=[...pin,VREEL,...rest]}
+  const pin=VPIN.map(k=>VERTICAL.find(w=>w.k===k)).filter(Boolean);Object.keys(by).forEach(k=>by[k]=by[k].filter(w=>!VPIN.includes(w.k)));const rest=[];for(let n=0;rest.length<VERTICAL.length-pin.length;n++)VCATS.slice(1).forEach(([k])=>{if(by[k]&&by[k][n])rest.push(by[k][n])});vlist=[VREEL,...pin,...rest]}
  else if(c==="top")vlist=MOST;
  else vlist=VERTICAL.filter(w=>w.c===c);
  const r=document.getElementById("rail");r.querySelectorAll("video").forEach(v=>{if(window.io)io.unobserve(v);v.pause();v.removeAttribute("src");v.load()});
