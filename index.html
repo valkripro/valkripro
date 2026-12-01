@@ -608,7 +608,7 @@ const showCat=(i,anim)=>{cat=(i+CATS.length)%CATS.length;
   grid.classList.remove("fade")};
  if(anim){grid.classList.add("fade");setTimeout(draw,250)}else draw()};
 tabs.onclick=e=>{const b=e.target.closest("[data-c]");if(b&&+b.dataset.c!==cat)showCat(+b.dataset.c,1)};
-document.getElementById("shoot").innerHTML=L("<b>One person from idea to final cut</b> — fewer briefs, faster results, no lost vision","<b>Один человек от идеи до финального монтажа</b> — меньше брифов, быстрее результат, ничего не теряется по пути");
+document.getElementById("shoot").innerHTML=L("<b>One person from idea to final cut.</b> And when the project needs a crew, I build it and lead it.","<b>Один человек от идеи до финального монтажа.</b> А если проекту нужна команда, соберу её и буду ей руководить.");
 document.getElementById("svc").innerHTML=SERVICES.map(s=>`<article style="--tilt:${((Math.random()<.5?-1:1)*(0.7+Math.random()*0.9)).toFixed(2)}deg"><div class="sc"><span class="sticker">${esc(s.role)}</span><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div></article>`).join("");
 document.getElementById("tg").href=CONTACTS.find(c=>c.tg).u;
 const cu=n=>CONTACTS.find(c=>c.n===n).u;
