@@ -249,6 +249,7 @@ footer{padding:26px max(5vw,16px);display:flex;flex-wrap:wrap;justify-content:sp
 .modal .box{position:relative;width:min(1100px,100%);aspect-ratio:16/9;max-height:85vh;background:#111;border-radius:14px;overflow:hidden}
 .modal .box.v{width:auto;height:min(85vh,900px);aspect-ratio:9/16}
 .modal video,.modal iframe{width:100%;height:100%;object-fit:contain;background:#000;border:0;display:block}
+.modal .lnk{position:absolute;top:18px;left:16px;height:40px;padding:0 18px;border-radius:20px;border:1.5px solid #fff8;background:none;color:#fff;font:inherit;font-size:14px;cursor:pointer}.modal .lnk:hover{border-color:#fff}
 .modal .x{position:absolute;top:14px;right:16px;width:48px;height:48px;border-radius:50%;border:2px solid #fff;background:none;color:#fff;font-size:24px;cursor:pointer}
 
 @media(max-width:900px){nav ul{display:none}.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}}
@@ -390,6 +391,7 @@ html,body{overflow-x:hidden;max-width:100%}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Video player">
   <button class="x" id="close" aria-label="Close">&times;</button>
+  <button class="lnk" id="clink" hidden>Copy link</button>
   <div class="box" id="box"></div>
 </div>
 
@@ -586,7 +588,7 @@ const drawV=i=>{vcat=i;vtabs.querySelectorAll("button").forEach(b=>b.setAttribut
  const r=document.getElementById("rail");r.querySelectorAll("video").forEach(v=>{if(window.io)io.unobserve(v);v.pause();v.removeAttribute("src");v.load()});
  r.innerHTML=vlist.map((w,j)=>`<div class="phone" role="button" tabindex="0" data-kind="v" data-i="${j}"><div class="scr">${slot(w.src,"9:16",w.poster)}${w.n?`<span class="vw"><b>${nfmt(w.n)}</b><span class="vl">views</span>${w.l?`<span class="eng"><span>${IC.l}${nfmt(w.l)}</span><span>${IC.c}${nfmt(w.c)}</span></span>`:""}</span>`:""}</div><h3>${esc(w.t)}</h3><p>${esc(w.s)}${w.u?` · <a class="proof" href="${esc(w.u)}" target="_blank" rel="noopener">${esc(w.net)} ↗</a>`:""}</p></div>`).join("");
  r.scrollLeft=0;
- r.querySelectorAll("[data-kind]").forEach(b=>{const go=()=>{const w=vlist[b.dataset.i];if(w.top&&w.u){window.open(w.u,"_blank","noopener");return}open(w.full||w.src,true)};b.onclick=e=>{if(e.target.closest(".proof"))return;go()};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
+ r.querySelectorAll("[data-kind]").forEach(b=>{const go=()=>{const w=vlist[b.dataset.i];if(w.top&&w.u){window.open(w.u,"_blank","noopener");return}open(w.full||w.src,true,"v="+w.k)};b.onclick=e=>{if(e.target.closest(".proof"))return;go()};b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
  if(window.io)r.querySelectorAll("video[data-src]").forEach(v=>io.observe(v))};
 drawV(0);
 {const tp=document.getElementById("toproof");if(tp)tp.onclick=e=>{e.preventDefault();drawV(VCATS.findIndex(c=>c[0]==="top"));document.getElementById("rail").scrollIntoView({behavior:"smooth",block:"center"})}}
@@ -605,7 +607,7 @@ const showCat=(i,anim)=>{cat=(i+CATS.length)%CATS.length;
  const draw=()=>{grid.querySelectorAll("video").forEach(v=>{io.unobserve(v);v.pause();v.removeAttribute("src");v.load()});grid.innerHTML=list.map(tile).join("");
   grid.querySelectorAll("video[data-src]").forEach(v=>io.observe(v));
   grid.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const w=WORKS[b.dataset.h];
-   if(w.yt)window.open("https://www.youtube.com/watch?v="+w.yt,"_blank","noopener");else open(w.full||w.src,false)});
+   if(w.yt)window.open("https://www.youtube.com/watch?v="+w.yt,"_blank","noopener");else open(w.full||w.src,false,"h="+b.dataset.h)});
   grid.classList.remove("fade")};
  if(anim){grid.classList.add("fade");setTimeout(draw,250)}else draw()};
 tabs.onclick=e=>{const b=e.target.closest("[data-c]");if(b&&+b.dataset.c!==cat)showCat(+b.dataset.c,1)};
@@ -681,15 +683,22 @@ rail.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")step(-1);if(e.key==="
 
 // modal player
 const modal=document.getElementById("modal"),box=document.getElementById("box");
-const open=(src,v)=>{box.className="box"+(v?" v":"");box.innerHTML=src?(/^https:\/\/(kinescope\.io|www\.youtube\.com\/embed)\//.test(src)?`<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen frameborder="0"></iframe>`:`<video controls autoplay playsinline src="${esc(src)}"></video>`):`<div class="ph">VIDEO GOES HERE</div>`;modal.classList.add("on")};
-const close=()=>{modal.classList.remove("on");box.innerHTML=""};
-document.querySelectorAll("[data-reel]").forEach(b=>b.onclick=()=>open(REELS[b.dataset.reel],b.dataset.reel==="v"));
+const cl=document.getElementById("clink");cl.textContent=L("Copy link","Скопировать ссылку");
+cl.onclick=async()=>{const u=location.href;try{await navigator.clipboard.writeText(u);cl.textContent=L("Link copied","Ссылка скопирована")}catch(e){prompt(L("Copy this link","Скопируйте ссылку"),u)}setTimeout(()=>cl.textContent=L("Copy link","Скопировать ссылку"),2500)};
+const open=(src,v,key)=>{if(key)try{history.replaceState(null,"","#"+key)}catch(e){}cl.hidden=!key;box.className="box"+(v?" v":"");box.innerHTML=src?(/^https:\/\/(kinescope\.io|www\.youtube\.com\/embed)\//.test(src)?`<iframe src="${esc(src)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen frameborder="0"></iframe>`:`<video controls autoplay playsinline src="${esc(src)}"></video>`):`<div class="ph">VIDEO GOES HERE</div>`;modal.classList.add("on")};
+const close=()=>{modal.classList.remove("on");box.innerHTML="";if(location.hash)try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}};
+document.querySelectorAll("[data-reel]").forEach(b=>b.onclick=()=>open(REELS[b.dataset.reel],b.dataset.reel==="v","reel="+b.dataset.reel));
 
 document.getElementById("close").onclick=close;
 const cp=document.getElementById("copy");
 cp.onclick=async()=>{const t=cp.querySelector("span")||cp;try{await navigator.clipboard.writeText("valkriprd@gmail.com");t.textContent=L("Copied","Скопировано")}catch(e){t.textContent=L("Select & copy","Выделите и скопируйте")}setTimeout(()=>t.textContent=L("Copy","Скопировать"),2500)};
 modal.onclick=e=>{if(e.target===modal)close()};
 addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+const deep=()=>{const m=location.hash.match(/^#(v|h|reel)=([\w-]+)$/);if(!m)return;const [,t,k]=m;
+ if(t==="v"){const w=VERTICAL.find(x=>x.k===k)||(VREEL.k===k?VREEL:null);if(w)open(w.full||w.src,true,"v="+k)}
+ else if(t==="h"){const w=WORKS[k];if(w&&!w.yt)open(w.full||w.src,false,"h="+k);else if(w&&w.yt)open(`https://www.youtube.com/embed/${w.yt}?autoplay=1&rel=0`,false,"h="+k)}
+ else if(REELS[k])open(REELS[k],k==="v","reel="+k)};
+deep();addEventListener("hashchange",()=>{if(!modal.classList.contains("on"))deep()});
 }
 </script>
 </body>
